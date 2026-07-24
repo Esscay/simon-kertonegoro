@@ -25,7 +25,14 @@ export type Recommendation = {
   /** hover label on the proof link (default "View on LinkedIn ↗") */
   linkLabel?: string;
   /** which timeline project(s) this recommendation belongs to */
-  projectIds: ("trustpager" | "finalpiece" | "enjin")[];
+  projectIds: (
+    | "trustpager"
+    | "finalpiece"
+    | "enjin"
+    | "infinity-realms"
+    | "infinity-auto"
+    | "infinity-minecraft"
+  )[];
 };
 
 export const recommendations: Recommendation[] = [
@@ -68,6 +75,16 @@ export const recommendations: Recommendation[] = [
     avatar: "/recommendations/micael.jpg",
     linkedin: "https://www.linkedin.com/in/micael-gallegos-02637a92/",
     projectIds: ["enjin"],
+  },
+  {
+    name: "Ricardo Rodríguez Medina",
+    title: "Fullstack Software Engineer",
+    relationship: "Reported to Simon directly",
+    quote:
+      "I had the pleasure of working with Simon Kertonegoro and can confidently say he is a true visionary in marketing and product development. Simon has an extraordinary ability to identify opportunities, execute impactful strategies, and deliver results that exceed expectations.",
+    avatar: "/recommendations/ricardo.jpg",
+    linkedin: "https://www.linkedin.com/in/siendoricardo/",
+    projectIds: ["infinity-realms", "infinity-auto", "infinity-minecraft"],
   },
   {
     name: "Adam (Claude.ai)",

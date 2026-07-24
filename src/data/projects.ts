@@ -241,6 +241,7 @@ export const projects: Project[] = [
       label: "enjin.io/ecosystem/infinity-realms",
       href: "https://enjin.io/ecosystem/infinity-realms/",
     },
+    recommendations: recommendationsFor("infinity-realms"),
     video: "https://www.youtube.com/embed/cYRaI8bgSPI",
     brand: {
       logo: "/logos/InfinityRealmsLogo.avif",
@@ -283,6 +284,7 @@ export const projects: Project[] = [
       label: "enjin.io/ecosystem/infinity-auto",
       href: "https://enjin.io/ecosystem/infinity-auto-grand-theft-auto/",
     },
+    recommendations: recommendationsFor("infinity-auto"),
     video:
       "https://player.vimeo.com/video/933465115?badge=0&title=0&byline=0&portrait=0",
     brand: {
@@ -327,6 +329,7 @@ export const projects: Project[] = [
       label: "enjin.io/ecosystem/survival-infinity",
       href: "https://enjin.io/ecosystem/survival-infinity-minecraft/",
     },
+    recommendations: recommendationsFor("infinity-minecraft"),
     video:
       "https://player.vimeo.com/video/933467492?badge=0&title=0&byline=0&portrait=0",
     brand: {
