@@ -50,6 +50,16 @@ export const recommendations: Recommendation[] = [
     projectIds: ["enjin"],
   },
   {
+    name: "Victor Jackson",
+    title: "Vice-President of Customer Success at FinalPiece",
+    relationship: "Reported to Simon directly",
+    quote:
+      "Simon isn't just the Founder/CTO I've worked alongside for several years, he's become one of my closest friends and the mentor who's shaped how I think about building.\n\nEvery day working with him has been a genuine privilege, and this recommendation barely covers what he's capable of.\n\nHere's a simple way to put it: he built the entire TrustPager codebase himself. Not a slice of it. The platform, AI voice agents, the production systems our clients run their businesses on, every line, solo.\n\nIf that wasn't enough to know he's exactly who you need on your team, this will. We were working on a complex medical data handling build that stalled out and wasn't getting done. Simon picked it up cold, no background in that domain, and had it fully understood and shipped in a week, on top of everything else already on his plate.\n\nMore than technical range, that's the kind of engineer who can walk into a problem he's never seen and own it end to end. He's also done that same thing dozens of times with business owners who couldn't tell you what an API is. Sitting with them until he understood their business completely, then shipping production-ready code that matched exactly what they needed.\n\nTranslating a real business problem into working software isn't a skill you can fake, and Simon does it every time.\n\nHe's the reason I build anything at all. He taught me the tools and gave me the opportunity that changed my career, and I've never once brought him a hard problem he didn't come back with a sharper answer than I expected.\n\nAny team getting Simon is getting someone who can own a system, not just contribute to one, and a genuinely good person to work alongside every day.",
+    avatar: "/recommendations/victor.jpg",
+    linkedin: "https://www.linkedin.com/in/victor-jackson-finalpieceai/",
+    projectIds: ["trustpager", "finalpiece"],
+  },
+  {
     name: "Micael Gallegos",
     title: "Social Media Manager at Enjin",
     relationship: "Reported to Simon directly",
