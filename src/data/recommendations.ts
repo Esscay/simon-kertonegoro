@@ -78,7 +78,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     name: "Ricardo Rodríguez Medina",
-    title: "Fullstack Software Engineer",
+    title: "Vice-President of Engineering at Infinity Realms",
     relationship: "Reported to Simon directly",
     quote:
       "I had the pleasure of working with Simon Kertonegoro and can confidently say he is a true visionary in marketing and product development. Simon has an extraordinary ability to identify opportunities, execute impactful strategies, and deliver results that exceed expectations.",
