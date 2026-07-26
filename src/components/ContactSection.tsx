@@ -16,8 +16,8 @@ import {
  * pipeline) and a bot-gated "View Contact Details" reveal. One Turnstile
  * solve is exchanged server-side for a short-lived trust token that
  * authorises both.
- * Contact details are base64-encoded so they never appear as plain text
- * in the HTML or bundle - only rendered after the human check passes.
+ * Email + phone live in server-only env vars and arrive via humanCheck()
+ * only after a verified pass, so they never sit in the client bundle.
  */
 
 // Public profile links (also shown in the site footer); base64 only to keep
@@ -39,6 +39,8 @@ export default function ContactSection() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** which detail row was just copied (shows the "Copied" state) */
+  const [copied, setCopied] = useState<string | null>(null);
   const [fields, setFields] = useState<LeadFields>({
     fullName: "",
     email: "",
@@ -82,6 +84,75 @@ export default function ContactSection() {
 
   const inputClass =
     "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-foreground placeholder:text-muted/70 outline-none transition-colors focus:border-accent-1/60";
+
+  /** Copy a detail to the clipboard and flash the row's "Copied" state.
+   *  This is the primary click action because mailto:/tel: silently do
+   *  nothing on desktops with no mail client or dialer registered. */
+  const copy = async (key: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      // Fallback for older/insecure contexts
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopied(key);
+    window.setTimeout(
+      () => setCopied((c) => (c === key ? null : c)),
+      2000
+    );
+  };
+
+  /** One detail row: the whole row copies; the ↗ opens the native handler. */
+  const DetailRow = ({
+    id,
+    label,
+    display,
+    copyValue,
+    href,
+    hrefTitle,
+  }: {
+    id: string;
+    label: string;
+    display: string;
+    copyValue: string;
+    href: string;
+    hrefTitle: string;
+  }) => (
+    <div className="flex items-stretch gap-2">
+      <button
+        type="button"
+        onClick={() => copy(id, copyValue)}
+        className="min-w-0 flex-1 cursor-pointer rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-left transition-colors hover:border-accent-1/50"
+      >
+        <span className="flex items-baseline justify-between gap-3">
+          <span className="text-xs uppercase tracking-widest text-muted">
+            {label}
+          </span>
+          <span className="shrink-0 text-[11px] text-muted">
+            {copied === id ? "Copied ✓" : "Copy"}
+          </span>
+        </span>
+        <span className="mt-1 block truncate font-medium text-accent-1">
+          {display}
+        </span>
+      </button>
+      <a
+        href={href}
+        title={hrefTitle}
+        aria-label={hrefTitle}
+        className="flex w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-accent-2 transition-colors hover:border-accent-2/50 hover:text-white"
+      >
+        ↗
+      </a>
+    </div>
+  );
 
   return (
     <section id="contact" className="relative pb-24">
@@ -267,30 +338,24 @@ export default function ContactSection() {
               </h3>
               <div className="mt-6 space-y-4 text-sm">
                 {contact?.email && (
-                  <a
+                  <DetailRow
+                    id="email"
+                    label="Email"
+                    display={contact.email}
+                    copyValue={contact.email}
                     href={`mailto:${contact.email}`}
-                    className="block rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-foreground transition-colors hover:border-accent-1/50"
-                  >
-                    <span className="block text-xs uppercase tracking-widest text-muted">
-                      Email
-                    </span>
-                    <span className="mt-1 block font-medium text-accent-1">
-                      {contact.email}
-                    </span>
-                  </a>
+                    hrefTitle="Open in your mail app"
+                  />
                 )}
                 {contact?.phone && (
-                  <a
+                  <DetailRow
+                    id="phone"
+                    label="Phone"
+                    display={contact.phoneDisplay || contact.phone}
+                    copyValue={contact.phoneDisplay || contact.phone}
                     href={`tel:${contact.phone}`}
-                    className="block rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-foreground transition-colors hover:border-accent-1/50"
-                  >
-                    <span className="block text-xs uppercase tracking-widest text-muted">
-                      Phone
-                    </span>
-                    <span className="mt-1 block font-medium text-accent-1">
-                      {contact.phoneDisplay || contact.phone}
-                    </span>
-                  </a>
+                    hrefTitle="Call this number"
+                  />
                 )}
                 <div className="grid grid-cols-2 gap-4">
                   <a
