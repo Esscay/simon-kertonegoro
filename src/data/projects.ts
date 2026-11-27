@@ -112,7 +112,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "Postgres", "React", "Supabase", "Cloudflare", "Fly.io", "AI Agents"],
     link: { label: "trustpager.com", href: "https://trustpager.com" },
     video:
-      "https://player.vimeo.com/video/1180343011?badge=0&title=0&byline=0&portrait=0",
+      "https://customer-bk0gptoriw6zb4gw.cloudflarestream.com/7d928b20228855670dcf1579a6a8be48/iframe?preload=auto&poster=https%3A%2F%2Fcustomer-bk0gptoriw6zb4gw.cloudflarestream.com%2F7d928b20228855670dcf1579a6a8be48%2Fthumbnails%2Fthumbnail.jpg",
     recommendations: recommendationsFor("trustpager"),
     brand: {
       logo: "/logos/trustpager.webp",
