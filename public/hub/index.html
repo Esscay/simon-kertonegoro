@@ -681,6 +681,72 @@
     .panel.film-on .p-body { flex: 0 0 auto; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
     .film-box iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; }
   }
+
+  /* ---------- booking beside the film (Simon, 4 Dec: "this booking window should open elsewhere on the page without
+     disrupting the video"; GPT round 14): the film shrinks to the top of the panel and keeps playing, booking docks below ---------- */
+  .act-view.booking .step[data-step="film"] { display: flex; flex: none; }
+  .act-view.booking .step[data-step="book"], .act-view.booking .step[data-step="request"] { display: flex; flex-direction: column; flex: none; min-width: 0; margin-top: 14px; animation: stepIn .28s var(--ease); }
+  .act-view.booking .film-box iframe { width: clamp(300px, calc((100vh - 530px) * 16 / 9), 560px); aspect-ratio: 16 / 9 !important; transition: width .35s var(--ease); }
+  .panel.booking .p-foot { display: none; }
+  .ob { position: relative; display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 20px; border-radius: 22px;
+    background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .ob-main { min-width: 0; }
+  .ob .bk { padding: 0; background: none; box-shadow: none; border-radius: 0; max-width: none; }
+  .ob-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+    color: #fff; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); z-index: 2; }
+  .ob-close:hover { background: rgba(255,255,255,.16); } .ob-close svg { width: 15px; height: 15px; }
+  .ob .bk-head { margin-right: 44px; }
+  .offer { display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+  .offer h3 { margin: 0; font: 800 19px/1.2 Archivo, sans-serif; letter-spacing: -.01em; }
+  .offer .meta { margin: 0; display: inline-flex; align-items: center; gap: 8px; font: 700 12px/1.3 Inter, sans-serif; color: rgb(var(--c)); }
+  .offer .meta::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 10px rgb(var(--c)); flex: none; }
+  .offer .more { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .offer h4 { margin: 6px 0 0; font: 800 10px/1 Archivo, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .offer p { margin: 0; font: 500 13.5px/1.5 Inter, sans-serif; color: rgba(255,255,255,.86); }
+  .offer .who { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.1); font: 600 13px/1.4 Inter, sans-serif; color: #fff; }
+  .offer .who img { width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 0 0 2px rgb(var(--c)); flex: none; }
+  .offer .toggle { display: none; }
+  /* the footer sells the call: a promise line and three facts, left of the button */
+  .promo { display: flex; flex-direction: column; gap: 6px; }
+  .promo b { font: 800 16px/1.25 Archivo, sans-serif; color: #fff; letter-spacing: -.01em; }
+  .promo .facts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .promo .facts span { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: 999px; font: 600 12px/1 Inter, sans-serif; color: rgba(255,255,255,.9);
+    background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+  .promo .facts span:first-child { color: #fff; background: rgba(var(--c), .16); box-shadow: inset 0 0 0 1px rgba(var(--c), .5); }
+  @media (min-aspect-ratio: 1/1) and (max-width: 1300px) { .ob { grid-template-columns: 200px 1fr; gap: 20px; padding: 16px 18px; } .offer { gap: 8px; } .offer h3 { font-size: 17px; } .offer p { font-size: 12.5px; line-height: 1.45; } .offer .who { font-size: 12px; } }
+  @media (max-aspect-ratio: 1/1) {
+    /* phone: the painting moves up so both faces stay in the strip above the stacked film and booking */
+    .stage { transition: transform .45s var(--ease); }
+    body.book-open .stage { transform: translateY(var(--lift, 0px)); }
+    .panel.booking { inset: auto 0 0 0; max-height: 100%; border-radius: 24px 24px 0 0; }
+    .panel.booking .p-body { flex: 0 1 auto; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .act-view.booking .film-box iframe { width: min(100%, 300px); }
+    .panel.booking .p-head { padding-top: 8px; padding-bottom: 8px; }
+    .panel.booking .p-body { padding-top: 10px; }
+    .ob .bk-head { display: block; padding: 0; margin: 0 0 8px; background: none; box-shadow: none; }
+    .ob .bk-ev { display: none; }
+    .ob .bk-tz { font-size: 9.5px; }
+    .ob .bk-lab { margin-bottom: 6px; font-size: 13px; }
+    .ob .bk-step + .bk-step { margin-top: 8px; }
+    .ob .bk:not([data-at="3"]) .bk-step[data-s="3"] { display: none; }
+    .ob .bk-day { width: 54px; }
+    .ob .bk-times { grid-template-columns: repeat(3, 1fr); }
+    .ob .bk-time { min-height: 42px; }
+    .act-view.booking .step[data-step="book"], .act-view.booking .step[data-step="request"] { margin-top: 10px; }
+    .ob { grid-template-columns: 1fr; gap: 10px; padding: 12px; border-radius: 18px; }
+    .ob-close { top: 8px; right: 8px; }
+    .offer { padding-right: 44px; gap: 4px; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+    .offer h3, .offer .more { grid-column: 1 / -1; }
+    .offer .meta { font-size: 11.5px; }
+    .offer h3 { font-size: 16px; }
+    .offer .who { display: none; }
+    .offer .toggle { display: inline-flex; justify-self: end; align-items: center; gap: 6px; min-height: 32px; padding: 0 11px; border: 0; border-radius: 999px; cursor: pointer;
+      color: #fff; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); font: 700 12.5px/1 Inter, sans-serif; }
+    .offer:not(.open) .more { display: none; }
+    .ob:has(.offer.open) .ob-main { display: none; }
+    .promo { align-items: center; text-align: center; } .promo b { font-size: 15px; } .promo .facts { justify-content: center; }
+    .promo .facts span { min-height: 24px; font-size: 11.5px; padding: 0 9px; }
+  }
 </style>
 </head>
 <body>
@@ -827,7 +893,7 @@
         <div class="film-box"><iframe class="film" data-film="ai-automation-plan" title="Your AI Automation Plan: the film" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></div>
       </div>
       <div class="step" data-step="book">
-        <div class="book-box" id="aBook"></div>
+        <div class="ob"><aside class="offer" data-offer></aside><div class="ob-main"><div class="book-box" id="aBook"></div></div><button type="button" class="ob-close" aria-label="Close booking"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
       </div>
     </div>
 
@@ -837,7 +903,7 @@
         <div class="film-box"><iframe class="film" data-film="free-website" title="Your free website: the film" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></div>
       </div>
       <div class="step" data-step="request">
-        <div class="book-box" id="wBook"></div>
+        <div class="ob"><aside class="offer" data-offer></aside><div class="ob-main"><div class="book-box" id="wBook"></div></div><button type="button" class="ob-close" aria-label="Close booking"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
       </div>
     </div>
 
@@ -847,7 +913,7 @@
         <div class="film-box"><iframe class="film" data-film="another-way-interactive" title="There is another way to run a business: the TrustPager film" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></div>
       </div>
       <div class="step" data-step="book">
-        <div class="book-box" id="tBook"></div>
+        <div class="ob"><aside class="offer" data-offer></aside><div class="ob-main"><div class="book-box" id="tBook"></div></div><button type="button" class="ob-close" aria-label="Close booking"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
       </div>
     </div>
 
@@ -857,7 +923,7 @@
         <div class="film-box"><iframe class="film" data-film="final-piece" title="The Final Piece: the FinalPiece AI film" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></div>
       </div>
       <div class="step" data-step="book">
-        <div class="book-box" id="fBook"></div>
+        <div class="ob"><aside class="offer" data-offer></aside><div class="ob-main"><div class="book-box" id="fBook"></div></div><button type="button" class="ob-close" aria-label="Close booking"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
       </div>
     </div>
 
@@ -1163,6 +1229,7 @@ function show(id) {
 }
 function hide() {
   if (!cur) return;
+  closeBooking();
   cur = null;
   syncFilms();
   panel.classList.remove('on');
@@ -1194,7 +1261,7 @@ function stepBack() {
   if (!prev) return false;
   goStep(cur, prev); return true;
 }
-pBack.addEventListener('click', () => { if (!stepBack()) closeAct(); });
+pBack.addEventListener('click', () => { if (cur && bookingOpen(cur)) { closeBooking(); return; } if (!stepBack()) closeAct(); });
 // a click outside the panel takes you back to the menu (the sound switch and the name link keep their own jobs)
 document.addEventListener('pointerdown', e => {
   if (!cur || panel.hidden || panel.contains(e.target) || e.target.closest('.sfx, .tag')) return;
@@ -1204,6 +1271,7 @@ document.addEventListener('pointerdown', e => {
 panel.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     e.preventDefault();
+    if (cur && bookingOpen(cur)) { closeBooking(); return; }
     closeAct(); return;
   }
   if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && cur && ACT[cur].key && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) { ACT[cur].key(e); return; }
@@ -1449,13 +1517,71 @@ function mountBooking(box, slug, message, onBooked) {
   load();
 }
 
+
+// ---------- booking beside the film, and the words that sell each call (GPT round 14, Simon 4 Dec) ----------
+const OFFER = {
+  website: { line: 'See how your new website could look.', facts: ['Free design preview', '30 minute video call', 'With Simon'], cta: 'Book my free call', step: 'request',
+    title: 'Your free website design call', cover: 'Your business, your customers and what your website needs to do.', leave: 'A clearer direction for your website design.', who: 'Meet with Simon to plan your design preview.' },
+  plan: { line: 'Know what to automate first.', facts: ['A plan for your business', 'Free 30 minute video call', 'With Simon'], cta: 'Book my free call', step: 'book',
+    title: 'Your free AI Automation Plan call', cover: 'The repetitive jobs in your week, what needs checking and what to leave as it is.', leave: 'A starting plan for what to automate first.', who: 'Simon will work through the priorities with you.' },
+  trustpager: { line: 'See leads, bookings and follow-ups working together.', facts: ['Live TrustPager demo', 'Free 30 minute video call', 'With Simon'], cta: 'Book my free demo', step: 'book',
+    title: 'Your free TrustPager demo', cover: 'How TrustPager handles leads, bookings and follow-ups, with time for your questions.', leave: 'A clearer view of whether TrustPager fits your business.', who: 'Simon will walk you through the demo himself.' },
+  finalpiece: { line: 'Explore software built for how you work.', facts: ['Discuss your workflow', 'Free 30 minute video call', 'With Simon'], cta: 'Book my free call', step: 'book',
+    title: 'Your free software planning call', cover: 'How you work today, where things get stuck and what you would like software to do.', leave: 'A clearer outline of what to explore next.', who: 'Talk through your idea directly with Simon.' },
+};
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const COVER_LABEL = 'What we\u2019ll cover';
+views.forEach(v => {
+  const o = OFFER[v.dataset.act], a = v.querySelector('[data-offer]');
+  if (!o || !a) return;
+  a.innerHTML = `<h3>${esc(o.title)}</h3><p class="meta">Free \u00b7 30 minute video call with Simon</p>
+    <button type="button" class="toggle" aria-expanded="false">${COVER_LABEL}</button>
+    <div class="more"><h4>${COVER_LABEL}</h4><p>${esc(o.cover)}</p><h4>What you\u2019ll leave with</h4><p>${esc(o.leave)}</p>
+    <div class="who"><img src="/hub/menu/simon_avatar.png" alt="">${esc(o.who)}</div></div>`;
+  const t = a.querySelector('.toggle');
+  t.onclick = () => { const on = a.classList.toggle('open'); t.setAttribute('aria-expanded', String(on)); t.textContent = on ? 'Back to the times' : COVER_LABEL; };
+  v.querySelector('.ob-close').onclick = () => closeBooking();
+});
+function promoEl(o) {
+  const d = document.createElement('div'); d.className = 'promo';
+  d.innerHTML = `<b>${esc(o.line)}</b><div class="facts">${o.facts.map(f => `<span>${esc(f)}</span>`).join('')}</div>`;
+  return d;
+}
+const bookingOpen = id => !!(views.find(x => x.dataset.act === id) || { classList: { contains: () => false } }).classList.contains('booking');
+function openBooking(id) {
+  const v = views.find(x => x.dataset.act === id), o = OFFER[id];
+  v.classList.add('booking');
+  if (ACT[id].onStep) ACT[id].onStep(o.step);
+  const go = v.querySelector('.bk-go span'); if (go) go.textContent = id === 'trustpager' ? 'Book my free demo' : 'Book my free call';
+  panel.classList.add('booking'); document.body.classList.add('book-open');
+  refreshFoot(); requestAnimationFrame(liftPainting);
+  setTimeout(() => (v.querySelector('.ob .bk-day') || v.querySelector('.ob-close')).focus({ preventScroll: true }), 300);
+}
+// phones: after the sheet grows, move the painting up just enough that the couple's faces clear the sheet's top
+const peopleImg = document.getElementById('people'), stageEl = document.querySelector('.stage');
+function liftPainting() {
+  if (!document.body.classList.contains('book-open') || !isTall()) { stageEl.style.removeProperty('--lift'); return; }
+  const was = parseFloat(stageEl.style.getPropertyValue('--lift')) || 0;
+  const r = peopleImg.getBoundingClientRect(), faceBottom = r.top - was + r.height * .3, sheetTop = panel.getBoundingClientRect().top;
+  stageEl.style.setProperty('--lift', Math.min(0, Math.round(sheetTop - 14 - faceBottom)) + 'px');
+}
+new ResizeObserver(() => liftPainting()).observe(panel);
+function closeBooking() {
+  views.forEach(v => {
+    v.classList.remove('booking');
+    const a = v.querySelector('.offer.open'); if (a) a.querySelector('.toggle').click();
+  });
+  panel.classList.remove('booking'); document.body.classList.remove('book-open'); liftPainting();
+  if (cur) { refreshFoot(); pTitle.focus({ preventScroll: true }); }
+}
+
 // ---------- AI Automation Plan: a free call with Simon ----------
 let planBooked = false;
 ACT.plan = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('aBook'), 'ai-automation-plan', 'AI Automation Plan request from simonkertonegoro.com', () => { planBooked = true; }); },
   foot(step) {
     // book any time, without waiting for the film to finish (Simon, 4 Dec)
-    if (step === 'film') return { cta: 'Pick a time', go: () => goStep('plan', 'book') };
+    if (step === 'film') return bookingOpen('plan') ? {} : { slot: promoEl(OFFER.plan), cta: OFFER.plan.cta, go: () => openBooking('plan') };
     return {};
   },
 };
@@ -1520,7 +1646,7 @@ ACT.website = {
   onStep(step) { if (step === 'request') mountBooking(document.getElementById('wBook'), 'free-website-design', 'Website request from simonkertonegoro.com: a free website design.'); },
   foot(step) {
     // book any time, without waiting for the film to finish (Simon, 4 Dec)
-    if (step === 'film') return { cta: 'Plan your website with us', go: () => goStep('website', 'request') };
+    if (step === 'film') return bookingOpen('website') ? {} : { slot: promoEl(OFFER.website), cta: OFFER.website.cta, go: () => openBooking('website') };
     return {};
   },
 };
@@ -1530,7 +1656,7 @@ ACT.trustpager = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('tBook'), 'demo-setup', 'Demo request from simonkertonegoro.com: I would like to see TrustPager.'); },
   foot(step) {
     // book any time, without waiting for the film to finish (Simon, 4 Dec)
-    if (step === 'film') return { cta: 'Book a free demo', go: () => goStep('trustpager', 'book') };
+    if (step === 'film') return bookingOpen('trustpager') ? {} : { slot: promoEl(OFFER.trustpager), cta: OFFER.trustpager.cta, go: () => openBooking('trustpager') };
     return {};
   },
 };
@@ -1538,7 +1664,7 @@ ACT.finalpiece = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('fBook'), 'demo-setup', 'Call request from simonkertonegoro.com: custom software and AI (FinalPiece AI).'); },
   foot(step) {
     // book any time, without waiting for the film to finish (Simon, 4 Dec)
-    if (step === 'film') return { cta: 'Book a free call', go: () => goStep('finalpiece', 'book') };
+    if (step === 'film') return bookingOpen('finalpiece') ? {} : { slot: promoEl(OFFER.finalpiece), cta: OFFER.finalpiece.cta, go: () => openBooking('finalpiece') };
     return {};
   },
 };
