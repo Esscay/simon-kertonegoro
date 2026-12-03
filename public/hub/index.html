@@ -1468,7 +1468,7 @@ let filmFrames = [...document.querySelectorAll('iframe.film')];
 // steps (the player adds some) leave the browser's history with the frame, so Back keeps closing the panel.
 function dropFilm(f) {
   const fresh = f.cloneNode(false);
-  fresh.removeAttribute('src'); delete fresh.dataset.on;
+  fresh.removeAttribute('src'); delete fresh.dataset.on; fresh.style.aspectRatio = '';
   f.replaceWith(fresh);
   filmFrames = filmFrames.map(x => x === f ? fresh : x);
 }
@@ -1480,6 +1480,31 @@ function syncFilms() {
     else if (!live && f.dataset.on === '1') dropFilm(f);
   });
 }
+
+// Each film says which shapes it can take (the Streamless size contract): after our hello it posts
+// {type: 'trustpager:webfilm.size', minAspect, maxAspect, aspect} to this page only. On a phone a responsive film gets a
+// 4:5 frame (its phone layout, with the people still showing above the panel); a film that is always 16:9 keeps 16:9.
+const PHONE_MIN_ASPECT = 0.8;
+const visitorId = (() => { try { return crypto.randomUUID(); } catch (e) { return String(Date.now()) + Math.random().toString(16).slice(2); } })();
+const tallScreen = matchMedia('(max-aspect-ratio: 1/1)');
+function fitFilm(f) {
+  const a = Number(f._minAspect);
+  f.style.aspectRatio = tallScreen.matches && a > 0 && a < 16 / 9 ? String(Math.max(PHONE_MIN_ASPECT, Math.min(16 / 9, a))) : '';
+}
+document.addEventListener('load', e => {
+  const f = e.target;
+  if (!(f instanceof HTMLIFrameElement) || !f.classList.contains('film') || f.dataset.on !== '1' || !f.contentWindow) return;
+  f.contentWindow.postMessage({ type: 'trustpager:webfilm.hello', visitorId }, FILM_ORIGIN);
+}, true);
+addEventListener('message', e => {
+  if (e.origin !== FILM_ORIGIN || !e.data || e.data.type !== 'trustpager:webfilm.size') return;
+  const f = filmFrames.find(x => x.contentWindow && x.contentWindow === e.source);
+  if (!f) return;
+  const a = Number(e.data.minAspect);
+  if (!(a > 0 && a < 10)) return;
+  f._minAspect = a; fitFilm(f);
+});
+tallScreen.addEventListener('change', () => filmFrames.forEach(fitFilm));
 
 // The player takes keyboard focus as it starts. In its first seconds the panel takes focus back, so Escape and Tab keep
 // working on the panel (a click inside the film still reaches the film; only the keyboard focus returns).
