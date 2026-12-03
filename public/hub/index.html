@@ -82,7 +82,7 @@
   .pool { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
   .wash { position: absolute; left: 0; top: 0; width: 1344px; height: 752px; pointer-events: none; opacity: 0; transition: opacity .45s;
     background: radial-gradient(var(--ww, 46px) var(--wh, 150px) at var(--wx, 0) var(--wy, 0), rgba(var(--c, 255,255,255), .9), rgba(var(--c, 255,255,255), .35) 55%, rgba(var(--c, 255,255,255), 0) 100%);
-    -webkit-mask: url(/hub/popup/s01/city.png) 0 0 / 100% 100% no-repeat; mask: url(/hub/popup/s01/city.png) 0 0 / 100% 100% no-repeat; mix-blend-mode: multiply; }
+    -webkit-mask: url(/hub/popup/s01/city.webp) 0 0 / 100% 100% no-repeat; mask: url(/hub/popup/s01/city.webp) 0 0 / 100% 100% no-repeat; mix-blend-mode: multiply; }
   .wash.on { opacity: .75; }
   .entering .pool.on { opacity: 1; transform: scale(1.6); transition: transform .3s, opacity .2s; }
   svg.link { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; overflow: visible; }
@@ -886,15 +886,15 @@
 <body>
 <main class="stage" aria-hidden="true">
   <div class="world" id="world">
-    <div class="layer" data-depth="0.15" data-zoom="0.05" id="L-sky"><img class="full" src="/hub/popup/s01/sky.png" alt=""><div class="sun" id="sun"></div></div>
+    <div class="layer" data-depth="0.15" data-zoom="0.05" id="L-sky"><img class="full" src="/hub/popup/s01/sky.webp" data-hi="/hub/popup/s01/sky@2x.webp" alt=""><div class="sun" id="sun"></div></div>
     <div class="layer" data-depth="0.25" data-zoom="0.07" id="L-air">
-      <img class="piece glide" id="pod_small" src="/hub/popup/s01/pod_small.png" alt="">
-      <img class="piece glide2" id="pod_pink" src="/hub/popup/s01/pod_pink.png" alt="">
+      <img class="piece glide" id="pod_small" src="/hub/popup/s01/pod_small.webp" data-hi="/hub/popup/s01/pod_small@2x.webp" alt="">
+      <img class="piece glide2" id="pod_pink" src="/hub/popup/s01/pod_pink.webp" data-hi="/hub/popup/s01/pod_pink@2x.webp" alt="">
     </div>
     <div class="layer" data-depth="0.4" data-zoom="0.1" id="L-city">
-      <img class="full" src="/hub/popup/s01/city.png" alt="">
+      <img class="full" src="/hub/popup/s01/city.webp" data-hi="/hub/popup/s01/city@2x.webp" alt="">
       <div class="water"></div>
-      <img class="piece canal" id="car_canal" src="/hub/popup/s01/car_canal.png" alt="">
+      <img class="piece canal" id="car_canal" src="/hub/popup/s01/car_canal.webp" data-hi="/hub/popup/s01/car_canal@2x.webp" alt="">
       <div class="glint" style="left:1186px;top:196px;animation-delay:-1s"></div>
       <div class="glint" style="left:1029px;top:420px;animation-delay:-3.4s"></div>
       <div class="glint" style="left:1168px;top:556px;animation-delay:-5.1s"></div>
@@ -907,11 +907,11 @@
       <i class="beacon" data-wide="507,362,30,150" data-tall="507,362,30,150"></i>
       <i class="beacon" data-wide="568,452,36,60" data-tall="368,212,26,150"></i>
     </div>
-    <div class="layer" data-depth="0.55" data-zoom="0.13" data-origin="840 350" id="L-car"><img class="piece bob" id="car_yellow" src="/hub/popup/s01/car_yellow.png" alt=""></div>
+    <div class="layer" data-depth="0.55" data-zoom="0.13" data-origin="840 350" id="L-car"><img class="piece bob" id="car_yellow" src="/hub/popup/s01/car_yellow.webp" data-hi="/hub/popup/s01/car_yellow@2x.webp" alt=""></div>
     <div class="layer" data-depth="0.5" data-zoom="0.13" id="L-petals"></div>
-    <div class="layer" data-depth="0.6" data-zoom="0.24" id="L-people"><img class="piece" id="people" src="/hub/popup/s01/people.png" alt=""></div>
-    <div class="layer" data-depth="1.2" data-zoom="0.6" data-origin="0 752" id="L-front-l"><img class="piece sway-l" id="front_l" src="/hub/popup/s01/front_l.png" alt=""></div>
-    <div class="layer" data-depth="1.2" data-zoom="0.6" data-origin="1344 752" id="L-front-r"><img class="piece sway-r" id="front_r" src="/hub/popup/s01/front_r.png" alt=""></div>
+    <div class="layer" data-depth="0.6" data-zoom="0.24" id="L-people"><img class="piece" id="people" src="/hub/popup/s01/people.webp" data-hi="/hub/popup/s01/people@2x.webp" alt=""></div>
+    <div class="layer" data-depth="1.2" data-zoom="0.6" data-origin="0 752" id="L-front-l"><img class="piece sway-l" id="front_l" src="/hub/popup/s01/front_l.webp" data-hi="/hub/popup/s01/front_l@2x.webp" alt=""></div>
+    <div class="layer" data-depth="1.2" data-zoom="0.6" data-origin="1344 752" id="L-front-r"><img class="piece sway-r" id="front_r" src="/hub/popup/s01/front_r.webp" data-hi="/hub/popup/s01/front_r@2x.webp" alt=""></div>
   </div>
 </main>
 <div class="shade"></div>
@@ -1150,6 +1150,12 @@ for (let i = 0; i < 8; i++) {
   petals.appendChild(p);
 }
 const dock = document.querySelector('.dock');
+// big or sharp screens swap the painting to its 2x files once (loaded first, so nothing flashes); phones and normal screens keep the light 1x files
+function sharpen(scale) {
+  if (sharpen.done || scale * (devicePixelRatio || 1) < 1.15) return;
+  sharpen.done = true;
+  document.querySelectorAll('img[data-hi]').forEach(i => { const hi = new Image(); hi.onload = () => { i.src = hi.src; }; hi.src = i.dataset.hi; });
+}
 function fit() {
   const vw = innerWidth, vh = innerHeight, tall = vw / vh < 1;
   let scale, offX, offY;
@@ -1166,6 +1172,7 @@ function fit() {
     offX = Math.min(0, Math.max(vw - W * scale, vw * 0.4 - 335 * scale));
   }
   world.style.transform = `translate(${offX}px, ${offY}px) scale(${scale})`;
+  sharpen(scale);
   // each lit place sits on a building that stays on screen at this shape, with its path clear of the faces
   beacons.forEach(b => { const [x, y, w, h] = b.dataset[tall ? 'tall' : 'wide'].split(','); b.style.left = x + 'px'; b.style.top = y + 'px'; b.dataset.w = w; b.dataset.h = h; });
   if (sel >= 0) { placeWash(); placeLink(true); }
