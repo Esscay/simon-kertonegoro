@@ -610,7 +610,7 @@
   /* desktop: the panel is only as tall as what is in it */
   @media (min-aspect-ratio: 1/1) {
     .panel { width: min(calc(100vw - var(--pad) * 2 - 300px), 800px); }
-    .panel.snug { top: auto; max-height: calc(100vh - var(--pad) * 1.6); }  /* pinned bottom right, like the menu's buttons */
+    .panel.snug { top: 0; bottom: 0; margin-block: auto; height: fit-content; max-height: calc(100vh - var(--pad) * 1.6); }  /* right side, vertically centred (Simon, 4 Dec) */
     /* a film takes more of the width (Simon, 4 Dec): up to 1200px, leaving the couple clear on the left */
     .panel.wide { width: min(calc(100vw - var(--pad) * 2 - 300px), max(800px, calc(100vw - var(--pad) * 2 - 560px)), 1200px); }
     .panel.snug .p-body { flex: 0 1 auto; padding: 18px 24px 20px; }
