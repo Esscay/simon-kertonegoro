@@ -55,7 +55,7 @@ export default async function WorkPage({
     <main className="relative min-h-screen">
       <div className="mx-auto max-w-3xl px-6 pt-10">
         <Link
-          href="/"
+          href="/about"
           className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-white"
         >
           <span aria-hidden>←</span> Back to the timeline

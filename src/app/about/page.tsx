@@ -4,8 +4,12 @@ import RecommendationsCarousel from "@/components/RecommendationsCarousel";
 import Stats from "@/components/Stats";
 import StoryCTA from "@/components/StoryCTA";
 import Timeline from "@/components/Timeline";
+import type { Metadata } from "next";
 
-export default function Home() {
+// the old home page: the timeline, recommendations and contact. The home page is now the hub (public/hub, see next.config.ts)
+export const metadata: Metadata = { alternates: { canonical: "/about" } };
+
+export default function About() {
   return (
     <main className="flex-1">
       <Hero />
