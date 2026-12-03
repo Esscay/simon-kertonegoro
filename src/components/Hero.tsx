@@ -18,7 +18,7 @@ export default function Hero() {
   return (
     <section className="relative h-svh overflow-hidden">
       <Image
-        src="/simon-portrait.webp"
+        src="/simon-portrait-r.webp"
         alt="Simon Kertonegoro"
         fill
         priority

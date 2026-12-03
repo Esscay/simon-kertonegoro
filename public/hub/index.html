@@ -104,6 +104,15 @@
   .sfx .on-ico { display: none; }
   .sfx[aria-pressed="true"] .on-ico { display: block; } .sfx[aria-pressed="true"] .off-ico { display: none; }
   .tag:focus-visible, .sfx:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  /* the name tag is a button: an arrow chip, and it lifts and glows under the pointer */
+  .tag { cursor: pointer; transition: background .2s, box-shadow .2s, transform .2s var(--ease); }
+  .tag .go { display: grid; place-items: center; width: 26px; height: 26px; margin: 0 -8px 0 4px; border-radius: 50%; flex: none; color: var(--ink); background: var(--teal); box-shadow: 0 0 12px rgba(95,242,234,.55); transition: transform .2s var(--ease); }
+  .tag .go svg { width: 14px; height: 14px; }
+  .tag .avatar { transition: box-shadow .2s; }
+  .tag:hover { background: rgba(3,22,28,.8); box-shadow: inset 0 0 0 1px rgba(95,242,234,.55), 0 6px 22px rgba(0,0,0,.25); transform: translateY(-1px); }
+  .tag:hover .go { transform: translateX(3px); }
+  .tag:hover .avatar { box-shadow: 0 0 0 2px var(--teal), 0 0 22px rgba(46,230,240,.75); }
+  .tag:active { transform: translateY(0); }
 
   /* ---------- menu ---------- */
   .menu { position: fixed; z-index: 5; right: var(--pad); top: calc(var(--pad) * .8 + 66px); bottom: calc(var(--pad) + 26px);
@@ -920,7 +929,7 @@
   <path id="linkPath" mask="url(#lm)" fill="none" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/><circle id="linkEnd" r="3.5"/><circle id="linkSpark" r="2.6" fill="#fff"/></svg>
 
 <header class="hud-top">
-  <a class="tag cut" href="/about"><img class="avatar" src="/hub/menu/simon_avatar.png" alt="" width="34" height="34">Simon Kertonegoro</a>
+  <a class="tag cut" href="/about"><img class="avatar" src="/hub/menu/simon_avatar.png" alt="" width="34" height="34">About Simon<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
 </header>
   <button type="button" class="sfx cut" id="sfx" aria-pressed="false" aria-label="Sound effects off. Turn on">
     <svg class="off-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
