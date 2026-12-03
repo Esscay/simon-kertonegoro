@@ -12,7 +12,7 @@ export default function HomeTag() {
     <a
       href="/"
       aria-label="Back to the home page"
-      className={`${archivo.className} group fixed left-[clamp(16px,2.4vw,40px)] top-[calc(clamp(16px,2.4vw,40px)*0.8)] z-50 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[rgba(3,22,28,0.6)] py-0 pl-2 pr-5 text-[13px] font-extrabold uppercase leading-none tracking-[0.12em] text-white no-underline shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)] backdrop-blur-md transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:bg-[rgba(3,22,28,0.8)] hover:shadow-[inset_0_0_0_1px_rgba(95,242,234,0.55),0_6px_22px_rgba(0,0,0,0.25)] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white sm:text-sm`}
+      className={`${archivo.className} group fixed left-[clamp(16px,2.4vw,40px)] top-[calc(clamp(16px,2.4vw,40px)*0.8)] z-50 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[rgba(3,22,28,0.6)] py-0 pl-2 pr-6 text-[13px] font-extrabold uppercase leading-none tracking-[0.12em] text-white no-underline shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)] backdrop-blur-md transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:bg-[rgba(3,22,28,0.8)] hover:shadow-[inset_0_0_0_1px_rgba(95,242,234,0.55),0_6px_22px_rgba(0,0,0,0.25)] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white sm:text-sm`}
       style={{ fontStretch: "110%" }}
     >
       <span
@@ -23,14 +23,6 @@ export default function HomeTag() {
           <path d="M12.5 8h-9M7.5 4l-4 4 4 4" />
         </svg>
       </span>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/hub/menu/simon_avatar.png"
-        alt=""
-        width={34}
-        height={34}
-        className="h-[30px] w-[30px] flex-none rounded-full shadow-[0_0_0_2px_#5FF2EA,0_0_14px_rgba(46,230,240,0.45)] sm:h-[34px] sm:w-[34px]"
-      />
       Home
     </a>
   );
