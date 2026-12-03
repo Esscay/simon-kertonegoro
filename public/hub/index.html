@@ -155,7 +155,6 @@
   .card .txt { position: absolute; left: 16px; right: 16px; bottom: 13px; }
   .card .name { margin: 0; font: italic 900 clamp(17px, 1.55vw, 27px)/.95 Archivo, sans-serif; font-stretch: 112%; text-transform: uppercase; }
   .card .ben { margin: 6px 0 0; font: 600 12.5px/1.3 Inter, sans-serif; color: rgba(255,255,255,.86); }
-  .card .ben .short { display: none; }
   /* the selected card: 2px gold outline, lifted 4px, one light runs round the edge as it is picked */
   .card .ring { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; transition: opacity .18s; box-shadow: inset 0 0 0 2px var(--gold); }
   .card .run { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0;
@@ -249,9 +248,8 @@
     .col h2 { font-size: 11.5px; padding-bottom: 8px; letter-spacing: .18em; }
     .col h2 small { display: none; }
     .card .name { font-size: clamp(14px, 4vw, 19px); font-stretch: 100%; white-space: nowrap; }
-    .card .ben { font-size: 12px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card .ben .long { display: none; } .card .ben .short { display: inline; }
-    .card .ben { font-size: min(12px, 7cqw); }
+    /* phones: the line wraps to two short lines instead of being cut off */
+    .card .ben { font-size: min(12px, 7cqw); line-height: 1.2; margin-top: 3px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
     .card .txt { left: 10px; right: 10px; bottom: 9px; }
     .card .chip { left: 8px; top: 8px; font-size: 9.5px; padding: 5px 6px; }
     .card .txt .logo { height: 19px; } .fp .card .txt .logo, .card.fp .txt .logo { height: 29px; margin-bottom: -3px; }
@@ -307,7 +305,7 @@
     h1 { font-size: 34px; margin-top: 6px; }
     .dock { margin-top: 8px; }
     .info { height: 64px; margin-top: 8px; } .info .kind { display: none; } .info .desc { margin: 0; }
-    .card .ben { display: block; font-size: 12px; margin-top: 2px; } .card .ben .long { display: none; } .card .ben .short { display: inline; }
+    .card .ben { display: block; font-size: 12px; margin-top: 2px; }
     .card .chip:not(.dark) { display: none; } .card .chip.dark { font-size: 8.5px; padding: 3px 5px; left: 6px; top: 6px; }
     .card .txt { bottom: 6px; } .card .txt .logo { height: 17px; } .card.fp .txt .logo { height: 25px; margin-bottom: -3px; }
     .brand-bg .mark { opacity: .35; }
@@ -375,9 +373,6 @@
   .linkback { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 0 12px 0 8px; cursor: pointer; border: 0; background: rgba(255,255,255,.06); color: rgba(255,255,255,.85);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); font: 700 12px/1 Archivo, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
   .linkback:hover { color: #fff; background: rgba(255,255,255,.1); }
-  .seg { display: inline-flex; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
-  .seg button { min-height: 44px; padding: 0 14px; border: 0; cursor: pointer; background: transparent; color: rgba(255,255,255,.8); font: 700 12px/1 Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
   .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; font: 800 10px/1 Archivo, sans-serif; font-stretch: 108%; letter-spacing: .14em; text-transform: uppercase; background: rgba(255,255,255,.94); color: var(--ink); }
   .pill.dark { background: rgba(3,22,28,.82); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
   .err { display: none; margin: 8px 0 0; font: 600 13px/1.4 Inter, sans-serif; color: #FFB4A6; } .err.on { display: block; }
@@ -453,58 +448,14 @@
   .bk.empty .bk-strip::after { content: "No free times in the next two weeks. Please check back soon."; font: 500 14px/1.4 Inter, sans-serif; color: rgba(255,255,255,.8); }
 
   /* TrustPager and FinalPiece AI: what the service is, in a few lines */
-  .svc { display: flex; flex-direction: column; justify-content: safe center; gap: 22px; flex: 1; min-height: 0; max-width: 980px; }
-  .svc-h { margin: 12px 0 8px; font: italic 900 clamp(24px, 2.4vw, 36px)/1.05 Archivo, sans-serif; font-stretch: 112%; text-transform: uppercase; color: #fff; text-wrap: balance; }
-  .svc-lead { margin: 0; max-width: 68ch; font: 500 16px/1.55 Inter, sans-serif; color: rgba(255,255,255,.85); }
-  .svc-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .svc-points li { display: flex; gap: 12px; padding: 14px 16px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-  .svc-points i { flex: none; width: 38px; height: 38px; display: grid; place-items: center; color: rgba(var(--c), 1); background: rgba(var(--c), .12); box-shadow: inset 0 0 0 1px rgba(var(--c), .45); }
-  .svc-points i svg { width: 20px; height: 20px; }
-  .svc-points b { display: block; font: 800 15px/1.25 Archivo, sans-serif; }
-  .svc-points p { margin: 3px 0 0; font: 500 14px/1.45 Inter, sans-serif; color: rgba(255,255,255,.78); }
 
   /* Website Designs: the live website is the whole view; flip designs with the arrows, colours underneath */
-  .web-build { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
-  .web-top { flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .web-top .field { min-height: 44px; }
-  .web-top #wName { flex: 1 1 240px; width: auto; }
-  .web-top #wInd { flex: 0 1 220px; width: auto; }
-  .pages { display: flex; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
-  .pages button { min-height: 44px; padding: 0 12px; border: 0; cursor: pointer; background: transparent; color: rgba(255,255,255,.75); font: 700 12.5px/1 Inter, sans-serif; }
-  .pages button[aria-pressed="true"] { color: #fff; background: rgba(255,255,255,.1); box-shadow: inset 0 -2px 0 var(--gold); }
-  .web-stage { position: relative; flex: 1; min-height: 0; display: flex; }
-  .shot-box { position: relative; flex: 1; min-height: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #12343a, #081a1f 70%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
-  .shot-box .frame-wrap { position: absolute; top: 0; transform-origin: 0 0; overflow: hidden; background: #fff; box-shadow: 0 14px 50px rgba(0,0,0,.45); }
   /* the frame is 24px wider than its window, so the website's own scrollbar sits out of sight */
-  .shot-box iframe { position: absolute; left: 0; top: 0; width: calc(100% + 24px); height: 100%; border: 0; background: #fff; transition: opacity .25s; }
-  .shot-box iframe.back { opacity: 0; pointer-events: none; }
-  .shot-box .ex { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2; white-space: nowrap; }
-  .shot-box .loading { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 2; opacity: 0; transition: opacity .2s; }
-  .page-sel { display: none; }
-  .web-top .seg button { display: inline-flex; align-items: center; gap: 8px; } .web-top .seg svg { width: 18px; height: 18px; flex: none; }
-  .shot-box.busy .loading { opacity: 1; }
-  .shot-box .wait { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; }
-  .shot-box .wait[hidden] { display: none; }
   .flip { position: absolute; top: 50%; z-index: 3; width: 52px; height: 84px; margin-top: -42px; display: grid; place-items: center; cursor: pointer; border: 0; color: #fff;
     background: rgba(3,22,28,.78); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 10px 30px rgba(0,0,0,.35); backdrop-filter: blur(10px); transition: background .15s, transform .15s; }
   .flip:hover { background: rgba(3,22,28,.95); transform: scale(1.04); }
   .flip svg { width: 22px; height: 22px; }
   .flip.prev { left: 12px; } .flip.next { right: 12px; }
-  .web-bottom { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; }
-  .dname { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
-  .dname b { font: italic 900 22px/1 Archivo, sans-serif; font-stretch: 112%; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
-  .dname small { font: 500 13px/1.3 Inter, sans-serif; color: rgba(255,255,255,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dname .count { font: 700 11px/1 Archivo, sans-serif; letter-spacing: .12em; color: rgba(255,255,255,.55); white-space: nowrap; }
-  .fit { margin-left: 2px; font: 800 9.5px/1 Archivo, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
-  .swatches { display: flex; gap: 8px; align-items: center; }
-  .swatches .cap { font: 800 10.5px/1 Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.62); margin-right: 2px; white-space: nowrap; }
-  .swatches .cap span { color: var(--gold); letter-spacing: .04em; text-transform: none; font: 600 12px/1 Inter, sans-serif; margin-left: 6px; }
-  .swatches button, .swatches label { position: relative; flex: none; width: 36px; height: 36px; border: 0; cursor: pointer; padding: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
-  .swatches button::after, .swatches label::after { content: ""; position: absolute; inset: -4px; }
-  .swatches button[aria-pressed="true"], .swatches label.on { box-shadow: 0 0 0 2px var(--deep, #071a1f), 0 0 0 4px var(--gold); }
-  .swatches .own { background: conic-gradient(from 45deg, #fff 0 25%, #c9d3d6 0 50%, #fff 0 75%, #c9d3d6 0); }
-  .swatches label { background: conic-gradient(#f44, #fd4, #4d6, #4cf, #64f, #f4c, #f44); }
-  .swatches label input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 
   @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
 
@@ -530,21 +481,10 @@
     .p-foot { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); flex-direction: column; align-items: stretch; gap: 8px; }
     .p-foot .cta { min-width: 0; width: 100%; }
     .p-foot .note { font-size: 12.5px; text-align: center; }
-    .web-build { gap: 10px; }
-    .web-top #wName { flex: 1 1 100%; }
-    .web-top #wInd { flex: 1 1 0; min-width: 0; }
-    .web-top .seg { display: none; }
-    .pages { flex: 1 1 100%; } .pages button { flex: 1; padding: 0 4px; }
-    .web-stage { min-height: 240px; }
     .flip { width: 40px; height: 64px; margin-top: -32px; } .flip.prev { left: 6px; } .flip.next { right: 6px; }
-    .web-bottom { gap: 10px; }
-    .dname b { font-size: 18px; } .dname small { display: none; }
-    .swatches { flex: 1 1 100%; justify-content: space-between; gap: 4px; } .swatches .cap { display: none; }
     .plan-band { grid-template-columns: 1fr; gap: 6px; }
     .plan-band div { padding: 9px 12px; } .plan-band p { display: none; }
     .book-top .lead { flex-basis: 100%; }
-    .svc { gap: 14px; } .svc-lead { font-size: 15px; }
-    .svc-points { grid-template-columns: 1fr; gap: 8px; } .svc-points li { padding: 12px 14px; }
     .bk { padding: 12px; } .bk-arr { display: none; } .bk-day { width: 58px; }
     .bk-form { grid-template-columns: 1fr; } .bk-go { justify-self: stretch; min-width: 0; }
   }
@@ -553,18 +493,7 @@
     .p-foot { padding-top: 7px; padding-bottom: 7px; } .p-foot .cta { min-height: 44px; }
     .p-body { padding-top: 10px; padding-bottom: 12px; }
     .plan-band p { display: none !important; }
-    .web-build { gap: 8px; }
-    .web-top { flex-wrap: nowrap; gap: 8px; }
-    .web-top .field, .web-top .seg button { min-height: 38px; font-size: 14px; }
-    .web-top #wName { flex: 1 1 120px; min-width: 0; } .web-top #wInd { flex: 0 1 160px; min-width: 0; }
-    .pages { display: none; } .page-sel { display: block; flex: 0 0 auto; width: 118px; }
-    .web-top .seg span { display: none; } .web-top .seg button { padding: 0 11px; }
-    .web-stage { flex: 1 0 280px; }
     .flip { width: 40px; height: 62px; margin-top: -31px; } .flip.prev { left: 8px; } .flip.next { right: 8px; }
-    .dname b { font-size: 17px; } .dname small, .dname .fit { display: none; }
-    .swatches { gap: 6px; } .swatches .cap { display: none; }
-    .swatches button, .swatches label { width: 28px; height: 28px; }
-    .shot-box .ex { font-size: 9.5px; padding: 5px 8px; bottom: 8px; }
     .plan-band { margin-bottom: 8px; } .plan-band div { padding: 7px 12px; align-items: center; }
     .plan-band .n { width: 28px; height: 28px; font-size: 14px; }
     .book-top { margin-bottom: 8px; } .book-top .lead { font-size: 13px; }
@@ -575,9 +504,6 @@
     .bk-f .field { min-height: 38px; } .bk-form { gap: 8px 12px; }
     [data-act="plan"] .book-top .chips, [data-act="plan"] .book-top .lead { display: none; }
     .step:has(.bk[data-at="3"]) .plan-band { display: none; }
-    .svc { gap: 12px; } .svc-h { margin: 8px 0 4px; font-size: 24px; } .svc-lead { font-size: 14px; line-height: 1.45; }
-    .svc-points { gap: 8px; } .svc-points li { padding: 9px 12px; } .svc-points i { width: 32px; height: 32px; }
-    .svc-points p { font-size: 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .panel, .panel.on, .menu { transition: opacity .15s, visibility 0s !important; transform: none !important; }
@@ -631,15 +557,8 @@
   .bk-lab .n { box-shadow: none; background: rgba(var(--c), .16); }
   .bk-done b { font-style: normal; text-transform: none; font-stretch: 100%; letter-spacing: -.01em; }
   /* service pages */
-  .svc-h { font-style: normal; text-transform: none; font-stretch: 100%; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; }
-  .svc-points li { border-radius: 20px; background: rgba(255,255,255,.045); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
-  .svc-points i { border-radius: 14px; box-shadow: none; }
-  .svc-points b { font-family: Inter, sans-serif; font-weight: 700; }
   /* website designs */
-  .shot-box, .web-stage { border-radius: 18px; }
   .flip { border-radius: 999px !important; }
-  .seg { border-radius: 14px; overflow: hidden; }
-  .shot-box .ex, .shot-box .loading { border-radius: 999px; }
 
   /* ---------- lighter sizing: a narrower panel, smaller type, slimmer controls, so the painting breathes ---------- */
   @media (min-aspect-ratio: 1/1) {
@@ -682,26 +601,17 @@
   .bk-go { min-width: 200px; min-height: 42px; }
   .bk-done b { font-size: 24px; } .bk-done p { font-size: 14px; }
   /* service pages */
-  .svc { gap: 16px; max-width: 760px; }
-  .svc-h { font-size: clamp(20px, 1.9vw, 28px); margin: 10px 0 6px; }
-  .svc-lead { font-size: 14.5px; line-height: 1.5; }
-  .svc-points { gap: 8px; }
-  .svc-points li { gap: 10px; padding: 11px 13px; border-radius: 16px; }
-  .svc-points i { width: 30px; height: 30px; border-radius: 10px; } .svc-points i svg { width: 16px; height: 16px; }
-  .svc-points b { font-size: 13.5px; } .svc-points p { font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
   /* website designs: slimmer top row */
-  .web-top .field, .web-top .seg button { min-height: 38px; font-size: 14px; }
   .flip { width: 38px; height: 38px; margin-top: -19px; }
   /* menu chips and the two corner buttons */
   .tag { min-height: 40px; font-size: 13px; } .sfx { min-height: 40px; }
 
   /* ---------- round 8 review fixes ---------- */
-  /* desktop: the panel is only as tall as what is in it (Website Designs keeps the full height for its preview) */
+  /* desktop: the panel is only as tall as what is in it */
   @media (min-aspect-ratio: 1/1) {
     .panel { width: min(calc(100vw - var(--pad) * 2 - 300px), 800px); }
-    .panel.snug { bottom: auto; max-height: calc(100vh - var(--pad) * 1.6); }
+    .panel.snug { top: auto; max-height: calc(100vh - var(--pad) * 1.6); }  /* pinned bottom right, like the menu's buttons */
     .panel.snug .p-body { flex: 0 1 auto; padding: 18px 24px 20px; }
-    .panel.snug .svc { flex: none; }
     .panel.snug .bk { max-width: none; }
     .panel.snug .act-view.on, .panel.snug .step.on { min-height: 0; }
   }
@@ -711,8 +621,6 @@
   .step:has(.bk[data-at="3"]) .plan-sum { display: block; }
   .step:has(.bk[data-at="3"]) .plan-band, [data-act="plan"] .step:has(.bk[data-at="3"]) .book-top .chips, [data-act="plan"] .step:has(.bk[data-at="3"]) .book-top .lead { display: none; }
   /* the website label sits at the top of the preview so the footer never covers it */
-  .shot-box .ex { top: 10px; bottom: auto !important; }
-  .shot-box .loading { top: 50%; transform: translate(-50%, -50%); }
   @media (max-aspect-ratio: 1/1) {
     /* phone: 44px tap targets with 8px gaps */
     .bk-time, .bk-f .field, .bk-go, .field, select.field { min-height: 44px; }
@@ -728,109 +636,7 @@
     .p-title { font-size: 22px; }
   }
 
-  /* TrustPager: everything it runs, as a grid of small tiles */
-  .svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .svc-grid li { display: grid; justify-items: start; gap: 2px; padding: 12px 12px 11px; border-radius: 16px; background: rgba(255,255,255,.045); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
-  .svc-grid i { width: 30px; height: 30px; display: grid; place-items: center; margin-bottom: 6px; border-radius: 10px; color: rgba(var(--c), 1); background: rgba(var(--c), .12); }
-  .svc-grid i svg { width: 17px; height: 17px; }
-  .svc-grid b { font: 700 13.5px/1.25 Inter, sans-serif; }
-  .svc-grid small { font: 500 12px/1.35 Inter, sans-serif; color: rgba(255,255,255,.7); }
-  .svc-note { margin: 0; font: 500 13.5px/1.5 Inter, sans-serif; color: rgba(255,255,255,.75); }
-  @media (max-aspect-ratio: 1/1) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-aspect-ratio: 1/1) and (max-height: 600px) {
-    .svc-grid li { padding: 8px 10px; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
-    .svc-grid i { grid-row: span 2; margin: 0; width: 26px; height: 26px; } .svc-grid small { font-size: 11px; }
-    .svc-note { font-size: 12.5px; }
-  }
 
-  /* a three-step flow joined by a soft curved line (AI Automation Plan, FinalPiece AI) */
-  .flow { position: relative; }
-  .flow-line { position: absolute; left: 0; right: 0; top: 2px; width: 100%; height: 40px; pointer-events: none; }
-  .flow ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .flow li { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 0 6px; }
-  .flow .dot { width: 40px; height: 40px; margin-bottom: 8px; display: grid; place-items: center; border-radius: 50%; font: 700 15px/1 Inter, sans-serif;
-    color: #2a1600; background: radial-gradient(circle at 35% 30%, #FFF1C8, var(--gold) 55%, #FFA86B); box-shadow: 0 0 0 6px rgba(var(--c), .12), 0 8px 22px rgba(255,170,90,.28); }
-  [data-act="finalpiece"] .flow .dot { color: #fff; background: radial-gradient(circle at 35% 30%, #D9C8FF, #A588E8 55%, #7B5BD6); box-shadow: 0 0 0 6px rgba(var(--c), .14), 0 8px 22px rgba(140,100,230,.32); }
-  .flow b { font: 700 15px/1.25 Inter, sans-serif; }
-  .flow p { margin: 0; max-width: 24ch; font: 500 13px/1.45 Inter, sans-serif; color: rgba(255,255,255,.74); }
-  @media (max-aspect-ratio: 1/1) {
-    .flow-line { display: none; }
-    .flow ol { grid-template-columns: 1fr; gap: 14px; }
-    .flow li { grid-template-columns: 40px 1fr; justify-items: start; text-align: left; column-gap: 12px; row-gap: 2px; }
-    .flow .dot { grid-row: span 2; margin: 0; }
-  }
-  @media (min-aspect-ratio: 1/1) and (max-height: 600px) {
-    .flow .dot { width: 32px; height: 32px; font-size: 13px; margin-bottom: 4px; } .flow-line { top: -2px; }
-    .flow p { font-size: 12px; }
-  }
-
-  /* Website Designs: the whole design screen fits, it does not scroll, and a clear bar flips between designs */
-  .shot-box iframe { pointer-events: none; }
-  .shot-box .frame-wrap { border-radius: calc(14px / var(--s, .6)); }
-  .shot-box { box-shadow: none; background: radial-gradient(ellipse at 50% 30%, rgba(30,80,90,.55), rgba(6,26,32,.6) 70%); }
-  .shot-box .ex { top: auto !important; bottom: 10px !important; }
-  .web-bottom { flex-wrap: nowrap; gap: 12px; }
-  .dbar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
-  .dnav { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 10px; border: 0; border-radius: 999px; cursor: pointer;
-    color: #fff; font: 600 13px/1 Inter, sans-serif; background: rgba(255,255,255,.08); transition: background .2s, transform .2s; }
-  .dnav.next { padding: 0 10px 0 14px; color: #2a1600; background: linear-gradient(135deg, #FFE3A3, var(--gold) 55%, #FFA86B); }
-  .dnav:hover { transform: translateY(-1px); } .dnav svg { width: 16px; height: 16px; }
-  .dbar .dname { flex: 1; min-width: 0; justify-content: center; align-items: baseline; gap: 8px; }
-  .dname b { font: 700 16px/1.2 Inter, sans-serif; font-style: normal; text-transform: none; color: #fff; }
-  .dname .count { font: 600 11px/1 Inter, sans-serif; letter-spacing: .02em; color: var(--gold); }
-  .dname small { font-size: 12px; }
-  .swatches .cap { display: none; }
-  .swatches button, .swatches label { width: 26px; height: 26px; }
-  .swatches { gap: 7px; }
-  @media (max-width: 1150px), (max-height: 600px) { .dname small, .dname .fit { display: none; } }
-  @media (max-aspect-ratio: 1/1) {
-    .web-bottom { flex-direction: column; align-items: stretch; }
-    .dbar { flex: none; } .dnav span { display: none; } .dnav, .dnav.next { padding: 0; width: 44px; min-height: 44px; justify-content: center; }
-    .swatches { justify-content: center; }
-  }
-
-  /* one tidy row on top: name, trade, page, desktop or phone */
-  .web-top { flex-wrap: nowrap; }
-  .web-top #wName { flex: 1 1 180px; min-width: 0; } .web-top #wInd { flex: 0 1 200px; min-width: 0; }
-  .web-top .pages { display: none !important; } .web-top .page-sel { display: block !important; flex: 0 1 150px; width: auto; min-width: 110px; }
-  .web-top .seg { border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); padding: 3px; gap: 2px; }
-  .web-top .seg button { min-height: 32px; padding: 0 11px; border-radius: 999px; } .web-top .seg span { display: none; }
-  .web-stage { flex: 1 1 0 !important; min-height: 150px; }
-  .shot-box iframe { width: 100%; }
-  .shot-box .ex { font: 600 11px/1 Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; padding: 6px 11px !important;
-    background: rgba(4,22,28,.78); color: rgba(255,255,255,.85); box-shadow: none; }
-  @media (max-aspect-ratio: 1/1) { .web-top { flex-wrap: wrap; } .web-top #wName { flex: 1 1 100%; } .web-top #wInd { flex: 1 1 0; } .web-top .page-sel { flex: 1 1 0; } }
-
-  .dbar .dname { overflow: hidden; } .dbar .dname b { overflow: hidden; text-overflow: ellipsis; }
-  .dbar .dname .fit, .dbar .dname small { display: none !important; }
-  @media (max-width: 1300px) { .dnav span { display: none; } .dnav, .dnav.next { padding: 0; width: 36px; justify-content: center; } }
-
-  /* the colours sit in the top row, beside the name and trade */
-  .web-top .swatches { flex: none; gap: 6px; }
-  .web-top .swatches button, .web-top .swatches label { width: 26px; height: 26px; }
-  .web-bottom { justify-content: center; } .web-bottom .dbar { flex: 0 1 560px; }
-  @media (max-aspect-ratio: 1/1) { .web-top .swatches { flex: 1 1 100%; justify-content: space-between; } }
-
-  /* Website Designs: a list of designs down the left, the chosen one large on the right */
-  .web-main { flex: 1; min-height: 0; display: flex; gap: 14px; }
-  .web-right { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-  .dlist { flex: none; width: 188px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; padding: 3px 6px 3px 3px; margin: -3px 0; }
-  .panel .dlist { scrollbar-width: thin; scrollbar-color: rgba(var(--c), .45) transparent; }
-  .panel .dlist::-webkit-scrollbar { display: block; width: 6px; height: 6px; } .panel .dlist::-webkit-scrollbar-thumb { background: rgba(var(--c), .4); border-radius: 6px; }
-  .dthumb { flex: none; display: grid; gap: 6px; padding: 5px 5px 8px; border: 0; border-radius: 16px; cursor: pointer; text-align: left; color: #fff;
-    background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transition: background .2s, box-shadow .2s, transform .2s; }
-  .dthumb:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); }
-  .dthumb[aria-pressed="true"] { background: rgba(var(--c), .14); box-shadow: inset 0 0 0 2px var(--gold), 0 8px 20px rgba(0,0,0,.25); }
-  .dthumb .tv { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 11px; background: #0d2a31; }
-  .dthumb iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; pointer-events: none; transform: scale(var(--ts, .125)); transform-origin: 0 0; }
-  .dthumb b { padding: 0 4px; font: 600 12.5px/1.2 Inter, sans-serif; }
-  .web-bottom .dbar { flex: 0 1 auto; padding: 0; background: none; box-shadow: none; }
-  @media (min-aspect-ratio: 1/1) and (max-height: 600px) { .dlist { width: 150px; gap: 8px; } }
-  @media (max-aspect-ratio: 1/1) {
-    .web-main { flex-direction: column-reverse; gap: 10px; }
-    .dlist { width: auto; flex-direction: row; overflow-x: auto; overflow-y: hidden; margin: 0 -3px; padding: 3px; }
-    .dthumb { width: 132px; }
-  }
 
   /* a quiet link to the service's own website, in the footer beside the main button */
   .p-foot .note .site { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px; color: #fff; text-decoration: none;
@@ -838,27 +644,9 @@
   .p-foot .note .site:hover { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
   .p-foot .note .site svg { width: 15px; height: 15px; }
 
-  /* the business name sits bottom left on Website Designs, beside the main button */
-  .p-foot .note .field { width: min(340px, 100%); min-height: 44px; font-size: 15px; }
-  @media (max-aspect-ratio: 1/1) { .p-foot .note .field { width: 100%; } }
 
-  /* the plan's More info page */
-  .more-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .more-grid li { padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
-  .more-grid b { display: block; font: 700 15px/1.25 Inter, sans-serif; color: rgba(var(--c), 1); }
-  .more-grid p { margin: 5px 0 0; font: 500 14px/1.5 Inter, sans-serif; color: rgba(255,255,255,.82); }
-  @media (max-aspect-ratio: 1/1) { .more-grid { grid-template-columns: 1fr; gap: 8px; } .more-grid li { padding: 11px 14px; } .more-grid p { font-size: 13px; } }
   .p-foot .note button.site { border: 0; background: none; cursor: pointer; }
 
-  /* the numbered steps: glass coins lit in the panel's colour */
-  .flow .dot, [data-act="finalpiece"] .flow .dot { position: relative; width: 46px; height: 46px; color: #fff; font: italic 800 18px/1 Archivo, sans-serif; font-stretch: 112%;
-    text-shadow: 0 0 14px rgba(var(--c), .9), 0 1px 1px rgba(0,0,0,.35);
-    background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.22), transparent 55%), linear-gradient(160deg, rgba(var(--c), .42), rgba(var(--c), .1) 70%), rgba(8,26,31,.55);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -8px 16px rgba(var(--c), .18), 0 0 0 6px rgba(var(--c), .07), 0 12px 32px rgba(var(--c), .3);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .flow .dot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid rgba(var(--c), .28); pointer-events: none; }
-  .flow-line path { stroke: rgba(var(--c), .45); stroke-width: 1.5; stroke-dasharray: 1 6; }
-  @media (max-aspect-ratio: 1/1) { .flow .dot, [data-act="finalpiece"] .flow .dot { width: 36px; height: 36px; font-size: 15px; } .flow .dot::after { inset: -5px; } }
 
   /* the word that takes turns on the second line: a soft blur and fade, never a slide */
   h1 #word { transition: opacity .42s ease, filter .42s ease; }
@@ -880,20 +668,12 @@
   .tp .brand-bg .mark, .fp .brand-bg .mark { opacity: .28; }
   .card.sel.tp .brand-bg .mark, .card.sel.fp .brand-bg .mark { opacity: .42; }
 
-  /* Website Designs: see the design as a desktop or a phone (desktop screens only; phones always show the phone view) */
-  .web-stage { position: relative; }
-  .devtog { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; gap: 2px; padding: 3px; border-radius: 999px;
-    background: rgba(3,22,28,.62); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 8px 24px rgba(0,0,0,.3); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-  .devtog button { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer;
-    background: none; color: rgba(255,255,255,.72); font: 600 13px/1 Inter, sans-serif; transition: background .2s, color .2s; }
-  .devtog button:hover { color: #fff; }
-  .devtog button[aria-pressed="true"] { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
-  .devtog svg { width: 16px; height: 16px; flex: none; }
-  .devtog button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  @media (max-aspect-ratio: 1/1), (max-width: 700px) { .devtog { display: none; } }
-
-  /* phone: each colour gets a full 44px tap area (the row has the room) */
-  @media (max-aspect-ratio: 1/1) { .swatches button::after, .swatches label::after { inset: -9px; } }
+  /* the films: 16:9 and as big as the panel allows; on tall screens the full width, centred in the panel */
+  .step[data-step="film"] { display: none; }
+  .step.on[data-step="film"] { display: flex; flex: 1; min-height: 0; }
+  .film-box { flex: 1; min-height: 0; display: flex; justify-content: center; }
+  .film-box iframe { display: block; width: min(100%, calc((100vh - 230px) * 16 / 9)); aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 16px; background: #04141a; box-shadow: 0 18px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); }
+  @media (max-aspect-ratio: 1/1) { .film-box { align-items: center; } .film-box iframe { width: 100%; border-radius: 14px; } }
 </style>
 </head>
 <body>
@@ -951,18 +731,18 @@
     <div class="grid" id="grid">
       <div class="col" role="group" aria-labelledby="h-tools">
         <h2 id="h-tools">Free Tools <small>Free, forever</small></h2>
-        <a class="card web cut" data-i="0" style="--n:0" href="#website" aria-label="Website Designs. Free. Build your preview">
+        <a class="card web cut" data-i="0" style="--n:0" href="#website" aria-label="Website Designs. Free website. Preview your new website. Watch the film">
           <div class="lift"><div class="body cut">
             <div class="shot s1"><img src="/hub/menu/designs/radiant.jpg" alt=""></div>
             <div class="shot s2"><img src="/hub/menu/designs/girder.jpg" alt=""></div>
             <div class="shot s3"><img src="/hub/menu/designs/atelier.jpg" alt=""></div>
             <div class="band"></div><div class="glare"></div>
-            <span class="chip">Free</span>
-            <div class="txt"><h3 class="name">Website Designs</h3><p class="ben">Built for you</p></div>
+            <span class="chip">Free Website</span>
+            <div class="txt"><h3 class="name">Website Designs</h3><p class="ben">Preview your new website</p></div>
             <span class="ring"></span><span class="run"></span>
           </div></div>
         </a>
-        <a class="card plan cut" data-i="1" style="--n:1" href="#plan" aria-label="AI Automation Plan. Free. Strategic documentation. Get your free plan">
+        <a class="card plan cut" data-i="1" style="--n:1" href="#plan" aria-label="AI Automation Plan. Free strategy. Know what to automate first. Get your free plan">
           <div class="lift"><div class="body cut">
             <div class="brand-bg">
               <span class="glow" style="right:-80px;top:-100px;width:300px;height:300px;background:radial-gradient(circle, rgba(255,195,90,.55) 0%, rgba(255,159,63,.16) 45%, rgba(255,159,63,0) 70%)"></span>
@@ -973,8 +753,8 @@
               <path d="M165 36 L148 63 H160 L154 80 L172 52 H160 Z" fill="#1a1206"/></svg>
             </div>
             <div class="band"></div><div class="glare"></div>
-            <span class="chip">Free</span>
-            <div class="txt"><h3 class="name">AI Automation Plan</h3><p class="ben">Strategic documentation</p></div>
+            <span class="chip">Free Strategy</span>
+            <div class="txt"><h3 class="name">AI Automation Plan</h3><p class="ben">Know what to automate first</p></div>
             <span class="ring"></span><span class="run"></span>
           </div></div>
         </a>
@@ -982,7 +762,7 @@
 
       <div class="col" role="group" aria-labelledby="h-services">
         <h2 id="h-services">Services <small>Built with you</small></h2>
-        <a class="card tp cut" data-i="2" style="--n:2" href="#trustpager" aria-label="TrustPager. Customers, bookings and follow-ups. First month free. See TrustPager">
+        <a class="card tp cut" data-i="2" style="--n:2" href="#trustpager" aria-label="TrustPager. Business CRM. Leads, bookings and follow-ups. See TrustPager">
           <div class="lift"><div class="body cut">
             <div class="brand-bg">
               <span class="glow" style="right:-70px;top:-90px;width:300px;height:300px;background:radial-gradient(circle, rgba(34,211,238,.55) 0%, rgba(24,177,196,.14) 45%, rgba(24,177,196,0) 70%)"></span>
@@ -993,12 +773,12 @@
               <path d="M100 14V186M14 100H186" stroke="#0c1416" stroke-width="5"/></svg>
             </div>
             <div class="band"></div><div class="glare"></div>
-            <span class="chip">First month free</span>
-            <div class="txt"><h3 class="name"><img class="ic" src="/hub/menu/tp_icon.png" alt="">TrustPager</h3><p class="ben"><span class="long">Customers, bookings and follow-ups</span><span class="short">Bookings and follow-ups</span></p></div>
+            <span class="chip">Business CRM</span>
+            <div class="txt"><h3 class="name"><img class="ic" src="/hub/menu/tp_icon.png" alt="">TrustPager</h3><p class="ben">Leads, bookings and follow-ups</p></div>
             <span class="ring"></span><span class="run"></span>
           </div></div>
         </a>
-        <a class="card fp cut" data-i="3" style="--n:3" href="#finalpiece" aria-label="FinalPiece AI. Custom software and AI, built for you. See FinalPiece AI">
+        <a class="card fp cut" data-i="3" style="--n:3" href="#finalpiece" aria-label="FinalPiece AI. Custom software. Software built for how you work. See FinalPiece AI">
           <div class="lift"><div class="body cut">
             <div class="brand-bg">
               <span class="glow" style="left:-70px;top:-100px;width:280px;height:280px;background:radial-gradient(circle, rgba(59,130,246,.55) 0%, rgba(59,130,246,0) 70%)"></span>
@@ -1010,8 +790,8 @@
               <circle cx="100" cy="67" r="10" fill="#43E08A"/><circle cx="133" cy="100" r="10" fill="#45AFFF"/><circle cx="100" cy="133" r="10" fill="#C9CAD6"/><circle cx="67" cy="100" r="10" fill="#D77BFF"/></g></svg>
             </div>
             <div class="band"></div><div class="glare"></div>
-            <span class="chip">Custom builds</span>
-            <div class="txt"><h3 class="name"><img class="ic" src="/hub/menu/fp_icon.png" alt="">FinalPiece AI</h3><p class="ben">Custom software and AI</p></div>
+            <span class="chip">Custom Software</span>
+            <div class="txt"><h3 class="name"><img class="ic" src="/hub/menu/fp_icon.png" alt="">FinalPiece AI</h3><p class="ben">Software built for how you work</p></div>
             <span class="ring"></span><span class="run"></span>
           </div></div>
         </a>
@@ -1034,100 +814,40 @@
   </div>
   <div class="p-body" id="pBody">
 
-    <!-- AI Automation Plan: a free call with Simon -->
+    <!-- AI Automation Plan: the plan film, then a free call with Simon -->
     <div class="act-view" data-act="plan">
-      <div class="step on" data-step="about">
-        <div class="svc">
-          <div class="svc-intro">
-            <div class="chips"><span>Free</span><span>30 minutes</span><span>Video call with Simon</span></div>
-            <h3 class="svc-h">Find the jobs AI can take off your&nbsp;plate.</h3>
-            <p class="svc-lead">One relaxed call with Simon. You leave with a clear plan for what to hand over first, and it's yours to keep either way.</p>
-          </div>
-          <div class="flow"><svg class="flow-line" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M40 30 C 140 -6, 200 66, 300 30 S 460 -6, 560 30" fill="none" stroke="rgba(var(--c),.55)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><ol><li><span class="dot">1</span><b>Your week</b><p>We look at how your business runs today.</p></li><li><span class="dot">2</span><b>The jobs to hand over</b><p>We find what AI and automation can take first.</p></li><li><span class="dot">3</span><b>Your plan</b><p>You leave with a plan in order, ready to use.</p></li></ol></div>
-        </div>
-      </div>
-      <div class="step" data-step="more">
-        <div class="svc">
-          <h3 class="svc-h">What happens on the call.</h3>
-          <ul class="more-grid">
-            <li><b>What we look at</b><p>Where your time goes each week, the jobs you repeat, and the tools you already use.</p></li>
-            <li><b>What you get</b><p>A short plan in order: what to hand to AI first, what to automate next, and what to leave as it is.</p></li>
-            <li><b>Who it's for</b><p>Business owners buried in admin, follow-ups and messages who want their time back.</p></li>
-            <li><b>No pressure</b><p>The plan is yours to keep. If you want help putting it in place we can talk about that, and if not, that's fine too.</p></li>
-          </ul>
-        </div>
+      <div class="step on" data-step="film">
+        <div class="film-box"><iframe class="film" data-film="ai-automation-plan" title="Your AI Automation Plan: the film" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></div>
       </div>
       <div class="step" data-step="book">
         <div class="book-box" id="aBook"></div>
       </div>
     </div>
 
-    <!-- Website Designs: build your preview -->
+    <!-- Website Designs: the free website film, then a free call -->
     <div class="act-view" data-act="website">
-      <div class="step on" data-step="build">
-        <div class="web-build">
-          <div class="web-top">
-            <input class="field" id="wName" maxlength="60" autocomplete="organization" placeholder="Your business name" aria-label="Your business name">
-            <select class="field" id="wInd" aria-label="What you do"></select>
-            <div class="swatches" id="wSwatches" role="group" aria-label="Colours"></div>
-          </div>
-          <div class="web-main">
-          <div class="dlist" id="wList" role="group" aria-label="Designs"></div>
-          <div class="web-right">
-          <div class="web-stage">
-            <div class="devtog" role="group" aria-label="Preview size">
-              <button type="button" data-dev="desk" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.8" stroke="currentColor" stroke-width="1.7"/><path d="M7 17h6M10 13.5V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Desktop</span></button>
-              <button type="button" data-dev="phone" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 15h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Mobile</span></button>
-            </div>
-            <div class="shot-box" id="wBox">
-              <div class="wait" id="wWait"><div class="book-wait"><span class="spin"></span><span>Loading the designs</span></div></div>
-              <div class="frame-wrap" id="wWrap"><iframe id="wF0" title="Website preview" scrolling="no"></iframe><iframe id="wF1" class="back" scrolling="no" title="Website preview" tabindex="-1" aria-hidden="true"></iframe></div>
-              <span class="pill loading">Updating</span>
-            </div>
-          </div>
-          <div class="web-bottom">
-            <div class="dbar" role="group" aria-label="Choose a design">
-              <div class="dname" aria-live="polite"><b id="wDName">Design</b><span class="count" id="wCount"></span><span class="fit" id="wFit"></span><small id="wFeel"></small></div>
-            </div>
-          </div>
-          </div>
-          </div>
-        </div>
+      <div class="step on" data-step="film">
+        <div class="film-box"><iframe class="film" data-film="free-website" title="Your free website: the film" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></div>
       </div>
       <div class="step" data-step="request">
         <div class="book-box" id="wBook"></div>
       </div>
     </div>
 
-    <!-- TrustPager: what it is, then a free demo -->
+    <!-- TrustPager: the trustpager.com film, then a free demo -->
     <div class="act-view" data-act="trustpager">
-      <div class="step on" data-step="about">
-        <div class="svc">
-          <div class="svc-intro">
-            <div class="chips"><span>All-in-one business system</span><span>First month free</span></div>
-            <h3 class="svc-h">Run your whole business from one&nbsp;place.</h3>
-            <p class="svc-lead">No more juggling apps, spreadsheets and sticky notes. TrustPager keeps everything together, and AI does the chasing for you.</p>
-          </div>
-          <ul class="svc-grid" aria-label="What TrustPager runs for you"><li><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7" r="2.6"/><path d="M2.8 16c.7-2.6 2.5-3.9 4.7-3.9s4 1.3 4.7 3.9"/><circle cx="14" cy="7.8" r="2"/><path d="M13.6 12.2c1.8 0 3.1 1.1 3.6 3.3"/></svg></i><b>Customers</b><small>Every lead and client</small></li><li><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h14v9H8l-4 3v-3H3z"/></svg></i><b>Inbox</b><small>Calls, texts, email, social</small></li><li><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg></i><b>Bookings</b><small>Online, with reminders</small></li><li><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h4.5M8 12h4.5"/></svg></i><b>Quotes</b><small>Sent and signed online</small></li><li><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3 8.5h14M6 12h3"/></svg></i><b>Invoices</b><small>Paid faster</small></li><li><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 3.5a3.5 3.5 0 0 0-4.2 4.6L3.5 13a1.5 1.5 0 0 0 2.1 2.1l4.9-4.8a3.5 3.5 0 0 0 4.6-4.2l-2 2-1.9-.4-.4-1.9z"/></svg></i><b>Jobs</b><small>From booked to done</small></li><li><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 8a6 6 0 1 0-.5 4.5"/><path d="M15.8 3.5V8h-4.4"/></svg></i><b>Follow-ups</b><small>Run themselves</small></li><li><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l1.8 4.2 4.2 1.8-4.2 1.8L10 14.5l-1.8-4.2L4 8.5l4.2-1.8z"/><path d="M15.5 13.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg></i><b>AI assistant</b><small>Answers and books, 24/7</small></li></ul>
-          <p class="svc-note">We set it up with you, and it keeps growing: what one business asks for, every business gets.</p>
-        </div>
+      <div class="step on" data-step="film">
+        <div class="film-box"><iframe class="film" data-film="another-way-interactive" title="There is another way to run a business: the TrustPager film" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></div>
       </div>
       <div class="step" data-step="book">
         <div class="book-box" id="tBook"></div>
       </div>
     </div>
 
-    <!-- FinalPiece AI: what we build, then a free call -->
+    <!-- FinalPiece AI: the finalpiece.ai film, then a free call -->
     <div class="act-view" data-act="finalpiece">
-      <div class="step on" data-step="about">
-        <div class="svc">
-          <div class="svc-intro">
-            <div class="chips"><span>Custom software and AI</span><span>You own it</span></div>
-            <h3 class="svc-h">Software built around your business, not the other way&nbsp;round.</h3>
-            <p class="svc-lead">Off-the-shelf tools make you work their way. We build software and AI that works your way, and it's yours to keep.</p>
-          </div>
-          <div class="flow"><svg class="flow-line" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M40 30 C 140 -6, 200 66, 300 30 S 460 -6, 560 30" fill="none" stroke="rgba(var(--c),.55)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><ol><li><span class="dot">1</span><b>We talk</b><p>One call to learn how you work and where the time goes.</p></li><li><span class="dot">2</span><b>We build</b><p>Software and AI shaped around your business.</p></li><li><span class="dot">3</span><b>You own it</b><p>It's yours to keep, and we stay on to help it grow.</p></li></ol></div>
-        </div>
+      <div class="step on" data-step="film">
+        <div class="film-box"><iframe class="film" data-film="final-piece" title="The Final Piece: the FinalPiece AI film" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></div>
       </div>
       <div class="step" data-step="book">
         <div class="book-box" id="fBook"></div>
@@ -1250,8 +970,8 @@ sfxBtn.onclick = () => { sound = !sound; try { localStorage.setItem('sk-sfx', so
 
 // ---------- the menu: one card is always picked, its details sit in the info bar ----------
 const ITEMS = [
-  { act: 'website', kind: 'Free tool · Website Designs', title: 'Build your preview', desc: "See a real website design with your business name and colours.", cta: 'Build your preview', color: '255,176,110' },
-  { act: 'plan', kind: 'Free · AI Automation Plan', title: 'Get your free plan', desc: 'A free 30 minute call with me. You leave with a plan for what to hand to AI first.', cta: 'Get your free plan', color: '255,195,90' },
+  { act: 'website', kind: 'Free tool · Website Designs', title: 'Your free website', desc: "Watch the film, pick a real design, and see what your website can do.", cta: 'Watch the film', color: '255,176,110' },
+  { act: 'plan', kind: 'Free · AI Automation Plan', title: 'Get your free plan', desc: "A free 30 minute call with me. You leave with a plan for what to hand to AI first.", cta: 'Get your free plan', color: '255,195,90' },
   { act: 'trustpager', kind: 'Service · TrustPager', title: 'TrustPager', desc: "Your whole business in one place: customers, bookings, quotes, invoices and follow-ups.", cta: 'See TrustPager', color: '46,230,240' },
   { act: 'finalpiece', kind: 'Service · FinalPiece AI', title: 'FinalPiece AI', desc: "Custom software and AI, built around how you run your business.", cta: 'See FinalPiece AI', color: '168,123,255' },
 ];
@@ -1378,6 +1098,7 @@ function goStep(id, step) {
   v.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.dataset.step === step));
   pBody.scrollTop = 0;
   if (ACT[id].onStep) ACT[id].onStep(step);
+  syncFilms();
   refreshFoot();
   const first = v.querySelector('.step.on .linkback, .step.on input, .step.on textarea, .step.on button');
   if (first) first.focus({ preventScroll: true });
@@ -1403,8 +1124,8 @@ function refreshFoot() {
   pCta.onclick = f.go || null;
   // a step with nothing to press below gives the footer's room to what it shows
   panel.classList.toggle('nofoot', !f.cta);
-  // the website designs need the full height; every other step sizes to what it holds
-  panel.classList.toggle('snug', !(cur === 'website' && stepOf(cur) === 'build'));
+  // on wide screens the panel is only as tall as what it holds (a film included)
+  panel.classList.add('snug');
 }
 
 function openAct(id, { push = false, from = null } = {}) {
@@ -1427,12 +1148,14 @@ function show(id) {
   document.body.classList.add('in-act'); menuEl.inert = true; hudEl.inert = true;
   if (!again) { openSound(); camIn(); }
   if (ACT[id].enter) ACT[id].enter();
+  syncFilms();
   refreshFoot();
   setTimeout(() => pTitle.focus({ preventScroll: true }), 40);
 }
 function hide() {
   if (!cur) return;
   cur = null;
+  syncFilms();
   panel.classList.remove('on');
   hideT = setTimeout(() => { if (!cur) panel.hidden = true; }, 360);
   document.body.classList.remove('in-act'); menuEl.inert = false; hudEl.inert = false;
@@ -1443,6 +1166,7 @@ function hide() {
 }
 function closeAct() {
   if (!cur) return;
+  filmFrames.slice().forEach(f => { if (f.dataset.on === '1') dropFilm(f); });
   // opened from the menu: step back through the browser's own history, so its Back button agrees
   if (pushed) { pushed = false; history.back(); return; }
   history.replaceState(null, '', location.pathname + location.search);
@@ -1453,11 +1177,12 @@ addEventListener('popstate', () => {
   if (Object.hasOwn(ACTS, id)) { pushed = !!(history.state && history.state.act); if (sel !== ACTS[id]) select(ACTS[id]); show(id); }
   else if (cur) { pushed = false; hide(); }
 });
-const PREV = { book: 'about', more: 'about', request: 'build' };
+// each step goes back to the first of these its activity has
+const PREV = { book: ['about', 'film'], more: ['about'], request: ['film'] };
 function stepBack() {
   if (!cur) return false;
-  const prev = PREV[stepOf(cur)], v = views.find(x => x.dataset.act === cur);
-  if (!prev || !v.querySelector(`.step[data-step="${prev}"]`)) return false;
+  const v = views.find(x => x.dataset.act === cur), prev = (PREV[stepOf(cur)] || []).find(p => v.querySelector(`.step[data-step="${p}"]`));
+  if (!prev) return false;
   goStep(cur, prev); return true;
 }
 pBack.addEventListener('click', () => { if (!stepBack()) closeAct(); });
@@ -1720,208 +1445,46 @@ let planBooked = false;
 ACT.plan = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('aBook'), 'ai-automation-plan', 'AI Automation Plan request from simonkertonegoro.com', () => { planBooked = true; }); },
   foot(step) {
-    if (step === 'about') return { more: () => goStep('plan', 'more'), cta: 'Pick a time', go: () => goStep('plan', 'book') };
-    if (step === 'more') return { cta: 'Pick a time', go: () => goStep('plan', 'book') };
+    if (step === 'film') return { cta: 'Pick a time', go: () => goStep('plan', 'book') };
     return {};
   },
 };
 
-// ---------- Website Designs: the live design is the view; flip through, add your name and colours ----------
-const DESIGNS = 'https://designs.trustpager.net';
-const PALETTES = [
-  { id: 'own', name: "The design's own colours" },
-  { id: 'ocean', name: 'Ocean', k: ['0B2530', 'F4F8F9', '1F7A8C', '3FB0C4', 'F2A541'] },
-  { id: 'forest', name: 'Forest', k: ['14241B', 'F5F7F2', '2F6B46', '7FA86A', 'E3B23C'] },
-  { id: 'clay', name: 'Clay', k: ['2A1712', 'FBF6F1', 'C2593A', 'E0A06B', '2F6F6A'] },
-  { id: 'plum', name: 'Plum', k: ['1F1527', 'F8F5FA', '6B3FA0', 'B58BD9', 'F2C14E'] },
-  { id: 'coral', name: 'Coral', k: ['2B1A1F', 'FFF7F4', 'E4572E', 'F3A683', '2E86AB'] },
-  { id: 'mono', name: 'Charcoal and gold', k: ['151515', 'F7F5F0', '2B2B2B', '6B6B6B', 'D4A72C'] },
-];
-const web = { name: '', ind: 'plumbing', design: null, pal: 'own', own: '#1F7A8C', page: 'home', phone: false, cat: null, loading: false, front: 0, url: '', booked: false };
-const wName = document.getElementById('wName'), wInd = document.getElementById('wInd'), wSw = document.getElementById('wSwatches'), wWait = document.getElementById('wWait');
-const wBox = document.getElementById('wBox'), wWrap = document.getElementById('wWrap');
-const wF = [document.getElementById('wF0'), document.getElementById('wF1')];
-function hex2rgb(h) { const n = parseInt(h.replace('#', ''), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
-function rgb2hex(r) { return r.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase(); }
-function mix(a, b, t) { const x = hex2rgb(a), y = hex2rgb(b); return rgb2hex(x.map((v, i) => v + (y[i] - v) * t)); }
-// one chosen colour becomes a full set: dark, light, main, second, highlight
-function ownKit(c) { const main = c.replace('#', '').toUpperCase(); const [r, g, b] = hex2rgb(c); return [mix(c, '#0B0F12', .82), mix(c, '#FFFFFF', .95), main, mix(c, '#FFFFFF', .42), rgb2hex([255 - r * .6, 200 - g * .3, 80 + b * .2])]; }
-function kitNow() { if (web.pal === 'own') return null; if (web.pal === 'custom') return ownKit(web.own); return PALETTES.find(p => p.id === web.pal).k; }
-function palName() { if (web.pal === 'custom') return 'Your colour (' + web.own.toUpperCase() + ')'; return PALETTES.find(p => p.id === web.pal).name; }
-function webUrl() {
-  const q = new URLSearchParams(), k = kitNow();
-  if (k) q.set('k', k.join(','));
-  if (web.name.trim()) q.set('n', web.name.trim());
-  return `${DESIGNS}/p/${web.design}/${web.ind}/${web.page}?${q}`;
+// ---------- the films: each service plays its own Streamless film from streamless.video ----------
+// A film loads only while its panel is open on the film step (autoplay with sound: the visitor asked for it with a
+// click) and is unloaded the moment the panel closes or moves to booking, so nothing keeps playing in the background.
+const FILM_ORIGIN = 'https://streamless.video';
+let filmFrames = [...document.querySelectorAll('iframe.film')];
+// Unloading swaps the frame for a fresh empty copy instead of pointing it at a blank page: a frame's own history
+// steps (the player adds some) leave the browser's history with the frame, so Back keeps closing the panel.
+function dropFilm(f) {
+  const fresh = f.cloneNode(false);
+  fresh.removeAttribute('src'); delete fresh.dataset.on;
+  f.replaceWith(fresh);
+  filmFrames = filmFrames.map(x => x === f ? fresh : x);
 }
-function indLabel() { const i = web.cat && web.cat.industries.find(x => x.id === web.ind); return i ? i.label : ''; }
-function fitsInd(d) { const t = ' ' + indLabel().toLowerCase() + ' '; return (d.fits || []).some(w => t.includes(w)); }
-function readyDesigns() {
-  const ready = web.cat.designs.filter(d => d.ready);
-  return ready.filter(fitsInd).concat(ready.filter(d => !fitsInd(d)));
-}
-async function loadCatalogue() {
-  if (web.cat || web.loading) return;
-  web.loading = true;
-  wWait.innerHTML = '<div class="book-wait"><span class="spin"></span><span>Loading the designs</span></div>'; wWait.hidden = false;
-  try {
-    const r = await fetch(`${DESIGNS}/api/designs`);
-    if (!r.ok) throw new Error('designs');
-    web.cat = await r.json();
-    wInd.innerHTML = '';
-    web.cat.industries.forEach(i => { const o = document.createElement('option'); o.value = i.id; o.textContent = i.label; wInd.appendChild(o); });
-    if (!web.cat.industries.some(i => i.id === web.ind)) web.ind = web.cat.industries[0].id;
-    wInd.value = web.ind;
-    web.design = readyDesigns()[0].id;
-    renderDesign(); renderSwatches(); renderList(); refreshPreview(true);
-  } catch (e) {
-    wWait.innerHTML = '<div class="book-wait"><span>The designs could not load.</span></div>';
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost'; b.textContent = 'Try again'; b.onclick = loadCatalogue;
-    wWait.firstChild.appendChild(b);
-  } finally { web.loading = false; }
-}
-function renderDesign() {
-  const list = readyDesigns(), i = Math.max(0, list.findIndex(d => d.id === web.design)), d = list[i];
-  document.getElementById('wDName').textContent = d.name;
-  document.getElementById('wCount').textContent = 'Design ' + (i + 1) + ' of ' + list.length;
-  document.getElementById('wFit').textContent = fitsInd(d) ? 'Suits ' + indLabel() : '';
-  document.getElementById('wFeel').textContent = d.feel || '';
-}
-// the list of designs down the left: a small live picture of the top of each design, with this visitor's name and colours
-const wList = document.getElementById('wList');
-function thumbUrl(id) {
-  const q = new URLSearchParams(), k = kitNow();
-  if (k) q.set('k', k.join(','));
-  if (web.name.trim()) q.set('n', web.name.trim());
-  q.set('part', 'hero'); q.set('still', '1');
-  return `${DESIGNS}/p/${id}/${web.ind}/home?${q}`;
-}
-function thumbKey() { return [web.ind, web.name.trim(), (kitNow() || []).join(',')].join('|'); }
-function renderList() {
-  wList.textContent = '';
-  readyDesigns().forEach(d => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'dthumb'; b.dataset.id = d.id;
-    b.setAttribute('aria-pressed', String(d.id === web.design)); b.setAttribute('aria-label', d.name);
-    const tv = document.createElement('span'); tv.className = 'tv';
-    const f = document.createElement('iframe'); f.loading = 'lazy'; f.tabIndex = -1; f.title = '';
-    f.setAttribute('aria-hidden', 'true'); f.setAttribute('scrolling', 'no'); f.src = thumbUrl(d.id);
-    tv.appendChild(f);
-    const n = document.createElement('b'); n.textContent = d.name;
-    b.append(tv, n);
-    b.onclick = () => pickDesign(d.id);
-    wList.appendChild(b);
+function syncFilms() {
+  filmFrames.slice().forEach(f => {
+    const view = f.closest('.act-view'), live = cur === view.dataset.act && stepOf(cur) === 'film';
+    const url = FILM_ORIGIN + '/film/' + encodeURIComponent(f.dataset.film) + '?embed=1&autoplay=1';
+    if (live && f.dataset.on !== '1') { f.dataset.on = '1'; f._t0 = performance.now(); f.src = url; }
+    else if (!live && f.dataset.on === '1') dropFilm(f);
   });
-  web.thumbKey = thumbKey();
-  sizeThumbs();
 }
-function markList() {
-  wList.querySelectorAll('.dthumb').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === web.design)));
-  const on = wList.querySelector('.dthumb[aria-pressed="true"]');
-  if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-}
-function pickDesign(id) { web.design = id; renderDesign(); markList(); refreshPreview(true); tick(); }
-let thumbT = 0;
-function refreshThumbs() {
-  clearTimeout(thumbT);
-  thumbT = setTimeout(() => {
-    if (!web.cat || thumbKey() === web.thumbKey) return;
-    web.thumbKey = thumbKey();
-    wList.querySelectorAll('.dthumb').forEach(b => { b.querySelector('iframe').src = thumbUrl(b.dataset.id); });
-  }, 900);
-}
-function sizeThumbs() { const t = wList.querySelector('.tv'); if (t && t.clientWidth) wList.style.setProperty('--ts', t.clientWidth / 1440); }
-new ResizeObserver(sizeThumbs).observe(wList);
-function flipDesign(dir) {
-  if (!web.cat) return;
-  const list = readyDesigns(), i = list.findIndex(d => d.id === web.design);
-  web.design = list[(i + dir + list.length) % list.length].id;
-  renderDesign(); markList(); refreshPreview(true); tick();
-}
-// a swipe across the preview on a phone flips the design too
-(() => { let x0 = null; wBox.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  wBox.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) flipDesign(dx < 0 ? 1 : -1); }); })();
-function renderSwatches() {
-  wSw.textContent = '';
-  const cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = 'Colours'; const cv = document.createElement('span'); cv.id = 'wColName'; cap.appendChild(cv); wSw.appendChild(cap);
-  PALETTES.forEach(p => {
-    const b = document.createElement('button'); b.type = 'button'; b.title = p.name; b.setAttribute('aria-label', p.name); b.setAttribute('aria-pressed', String(web.pal === p.id));
-    if (p.k) b.style.background = `linear-gradient(135deg, #${p.k[2]} 0 50%, #${p.k[4]} 50% 70%, #${p.k[0]} 70%)`;
-    else b.className = 'own';
-    b.onclick = () => { web.pal = p.id; renderSwatches(); refreshPreview(true); };
-    wSw.appendChild(b);
-  });
-  const l = document.createElement('label'); l.title = 'Pick your own colour'; l.className = web.pal === 'custom' ? 'on' : '';
-  if (web.pal === 'custom') l.style.background = web.own;
-  const inp = document.createElement('input'); inp.type = 'color'; inp.value = web.own; inp.setAttribute('aria-label', 'Pick your own colour');
-  inp.addEventListener('input', () => { web.own = inp.value; web.pal = 'custom'; l.className = 'on'; l.style.background = inp.value; colName(); wSw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); refreshPreview(false); });
-  l.appendChild(inp); wSw.appendChild(l);
-  colName();
-}
-function colName() {
-  const p = PALETTES.find(x => x.id === web.pal);
-  document.getElementById('wColName').textContent = web.pal === 'custom' ? 'Your colour' : p && p.k ? p.name : 'Original';
-}
-let previewT = 0;
-function refreshPreview(now) {
-  clearTimeout(previewT);
-  previewT = setTimeout(() => {
-    if (!web.design) return;
-    refreshThumbs();
-    const url = webUrl();
-    if (url === web.url) return;
-    web.url = url;
-    const front = wF[web.front], back = wF[1 - web.front];
-    if (!front.dataset.url) { front.onload = () => { wWait.hidden = true; }; front.dataset.url = url; front.src = url; layoutPreview(); return; }
-    // the next version loads behind the current one, then takes its place, so the preview never flashes white
-    wBox.classList.add('busy');
-    back.onload = () => {
-      wWait.hidden = true;
-      if (back.dataset.url !== web.url) return;
-      back.classList.remove('back'); back.removeAttribute('aria-hidden'); back.tabIndex = 0;
-      front.classList.add('back'); front.setAttribute('aria-hidden', 'true'); front.tabIndex = -1;
-      web.front = 1 - web.front; wBox.classList.remove('busy');
-    };
-    // a frame that already shows a page is moved with replace(), so flipping designs never adds browser
-    // history steps (otherwise Back and Escape would step back through old previews instead of closing)
-    back.dataset.url = url;
-    if (back.contentWindow && back.getAttribute('src')) back.contentWindow.location.replace(url); else back.src = url;
-  }, now ? 0 : 450);
-}
-function layoutPreview() {
-  const bw = wBox.clientWidth, bh = wBox.clientHeight;
-  if (!bw || !bh) return;
-  wBox.classList.toggle('phone', web.phone);
-  const W0 = web.phone ? 390 : 1440;
-  // desktop: the site fills the width; phone: a phone-sized screen, as tall as the box allows
-  // the whole first screen of the design always fits: desktop 1440 x 900, phone 390 x 780, centred in the box
-  const H0 = web.phone ? 780 : 900;
-  // when the Desktop / Mobile switch shows, the preview sits below it
-  const tog = document.querySelector('.devtog'), topGap = tog && tog.offsetParent ? tog.offsetTop + tog.offsetHeight + 8 : 8;
-  const s = Math.min((bw - 16) / W0, (bh - topGap - 8) / H0);
-  Object.assign(wWrap.style, { width: W0 + 'px', height: H0 + 'px', left: (bw - W0 * s) / 2 + 'px', top: topGap + (bh - topGap - 8 - H0 * s) / 2 + 'px', transform: `scale(${s})` });
-  wWrap.style.setProperty('--s', s);
-}
-new ResizeObserver(layoutPreview).observe(wBox);
-wName.addEventListener('input', () => { web.name = wName.value; refreshPreview(false); });
-wInd.addEventListener('change', () => { web.ind = wInd.value; renderDesign(); renderList(); refreshPreview(true); });
-// the preview shows the desktop site, or the phone site on a phone screen
-const devBtns = [...document.querySelectorAll('.devtog button')];
-function setPhone(on) { web.phone = on; devBtns.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.dev === 'phone') === on))); layoutPreview(); }
-devBtns.forEach(b => b.addEventListener('click', () => setPhone(b.dataset.dev === 'phone')));
-function webSummary() {
-  const d = web.cat.designs.find(x => x.id === web.design);
-  return [['Design', d ? d.name : web.design], ['Business name', web.name.trim() || 'Not typed yet'], ['What you do', indLabel()], ['Colours', palName()]];
-}
+
+// The player takes keyboard focus as it starts. In its first seconds the panel takes focus back, so Escape and Tab keep
+// working on the panel (a click inside the film still reaches the film; only the keyboard focus returns).
+addEventListener('blur', () => setTimeout(() => {
+  const f = document.activeElement;
+  if (!cur || !filmFrames.includes(f) || performance.now() - (f._t0 || 0) > 6000) return;
+  pTitle.focus({ preventScroll: true });
+}, 0));
+
+// ---------- Website Designs: the free website film, then a free call ----------
 ACT.website = {
-  enter() { if (isTall() && !web.cat) setPhone(true); loadCatalogue(); setTimeout(layoutPreview, 0); },
-  key(e) { if (stepOf('website') === 'build') { e.preventDefault(); flipDesign(e.key === 'ArrowRight' ? 1 : -1); } },
-  onStep(step) {
-    if (step === 'build') { setTimeout(layoutPreview, 0); return; }
-    const msg = ['Website request from simonkertonegoro.com'].concat(webSummary().map(([k, v]) => k + ': ' + v)).concat(['Preview: ' + webUrl()]).join('\n');
-    mountBooking(document.getElementById('wBook'), 'free-website-design', msg, () => { web.booked = true; });
-  },
+  onStep(step) { if (step === 'request') mountBooking(document.getElementById('wBook'), 'free-website-design', 'Website request from simonkertonegoro.com: a free website design.'); },
   foot(step) {
-    if (step === 'build') return { slot: wName, cta: 'Plan this website with us', go: () => { if (web.cat) goStep('website', 'request'); } };
+    if (step === 'film') return { site: ['https://finalpiece.ai/your-website', 'Visit site'], cta: 'Plan your website with us', go: () => goStep('website', 'request') };
     return {};
   },
 };
@@ -1930,14 +1493,14 @@ ACT.website = {
 ACT.trustpager = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('tBook'), 'demo-setup', 'Demo request from simonkertonegoro.com: I would like to see TrustPager.'); },
   foot(step) {
-    if (step === 'about') return { site: ['https://trustpager.com', 'Visit site'], cta: 'Book a free demo', go: () => goStep('trustpager', 'book') };
+    if (step === 'film') return { site: ['https://trustpager.com', 'Visit site'], cta: 'Book a free demo', go: () => goStep('trustpager', 'book') };
     return {};
   },
 };
 ACT.finalpiece = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('fBook'), 'demo-setup', 'Call request from simonkertonegoro.com: custom software and AI (FinalPiece AI).'); },
   foot(step) {
-    if (step === 'about') return { site: ['https://finalpiece.ai', 'Visit site'], cta: 'Book a free call', go: () => goStep('finalpiece', 'book') };
+    if (step === 'film') return { site: ['https://finalpiece.ai', 'Visit site'], cta: 'Book a free call', go: () => goStep('finalpiece', 'book') };
     return {};
   },
 };
