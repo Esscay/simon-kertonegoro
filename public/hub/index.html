@@ -1454,7 +1454,8 @@ let planBooked = false;
 ACT.plan = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('aBook'), 'ai-automation-plan', 'AI Automation Plan request from simonkertonegoro.com', () => { planBooked = true; }); },
   foot(step) {
-    // the film is the whole panel: no buttons around it, booking happens inside the film (Simon, 4 Dec)
+    // book any time, without waiting for the film to finish (Simon, 4 Dec)
+    if (step === 'film') return { cta: 'Pick a time', go: () => goStep('plan', 'book') };
     return {};
   },
 };
@@ -1518,7 +1519,8 @@ addEventListener('blur', () => setTimeout(() => {
 ACT.website = {
   onStep(step) { if (step === 'request') mountBooking(document.getElementById('wBook'), 'free-website-design', 'Website request from simonkertonegoro.com: a free website design.'); },
   foot(step) {
-    // the film is the whole panel: no buttons around it, booking happens inside the film (Simon, 4 Dec)
+    // book any time, without waiting for the film to finish (Simon, 4 Dec)
+    if (step === 'film') return { cta: 'Plan your website with us', go: () => goStep('website', 'request') };
     return {};
   },
 };
@@ -1527,14 +1529,16 @@ ACT.website = {
 ACT.trustpager = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('tBook'), 'demo-setup', 'Demo request from simonkertonegoro.com: I would like to see TrustPager.'); },
   foot(step) {
-    // the film is the whole panel: no buttons around it, booking happens inside the film (Simon, 4 Dec)
+    // book any time, without waiting for the film to finish (Simon, 4 Dec)
+    if (step === 'film') return { cta: 'Book a free demo', go: () => goStep('trustpager', 'book') };
     return {};
   },
 };
 ACT.finalpiece = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('fBook'), 'demo-setup', 'Call request from simonkertonegoro.com: custom software and AI (FinalPiece AI).'); },
   foot(step) {
-    // the film is the whole panel: no buttons around it, booking happens inside the film (Simon, 4 Dec)
+    // book any time, without waiting for the film to finish (Simon, 4 Dec)
+    if (step === 'film') return { cta: 'Book a free call', go: () => goStep('finalpiece', 'book') };
     return {};
   },
 };
