@@ -611,6 +611,8 @@
   @media (min-aspect-ratio: 1/1) {
     .panel { width: min(calc(100vw - var(--pad) * 2 - 300px), 800px); }
     .panel.snug { top: auto; max-height: calc(100vh - var(--pad) * 1.6); }  /* pinned bottom right, like the menu's buttons */
+    /* a film takes more of the width (Simon, 4 Dec): up to 1200px, leaving the couple clear on the left */
+    .panel.wide { width: min(calc(100vw - var(--pad) * 2 - 300px), max(800px, calc(100vw - var(--pad) * 2 - 560px)), 1200px); }
     .panel.snug .p-body { flex: 0 1 auto; padding: 18px 24px 20px; }
     .panel.snug .bk { max-width: none; }
     .panel.snug .act-view.on, .panel.snug .step.on { min-height: 0; }
@@ -673,8 +675,12 @@
   .step.on[data-step="film"] { display: flex; flex: 1; min-height: 0; }
   .film-box { flex: 1; min-height: 0; display: flex; justify-content: center; }
   .film-box iframe { display: block; width: min(100%, calc((100vh - 230px) * 16 / 9)); aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 16px; background: #04141a; box-shadow: 0 18px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); }
-  /* phones: the film's own buttons sit under its picture, so the film gets the panel's full height */
-  @media (max-aspect-ratio: 1/1) { .film-box iframe { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 14px; background: #000; } }
+  /* phones: a film is a sheet at the bottom, only as tall as the film, so the painting and the people show above it */
+  @media (max-aspect-ratio: 1/1) {
+    .panel.film-on { inset: auto 0 0 0; max-height: 100%; border-radius: 24px 24px 0 0; }
+    .panel.film-on .p-body { flex: 0 0 auto; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .film-box iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -1125,8 +1131,10 @@ function refreshFoot() {
   pCta.onclick = f.go || null;
   // a step with nothing to press below gives the footer's room to what it shows
   panel.classList.toggle('nofoot', !f.cta);
-  // on wide screens the panel is only as tall as what it holds (a film included)
+  // on wide screens the panel is only as tall as what it holds (a film included), and a film gets the wider panel
   panel.classList.add('snug');
+  panel.classList.toggle('wide', stepOf(cur) === 'film');
+  panel.classList.toggle('film-on', stepOf(cur) === 'film');
 }
 
 function openAct(id, { push = false, from = null } = {}) {
@@ -1446,7 +1454,7 @@ let planBooked = false;
 ACT.plan = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('aBook'), 'ai-automation-plan', 'AI Automation Plan request from simonkertonegoro.com', () => { planBooked = true; }); },
   foot(step) {
-    if (step === 'film') return { cta: 'Pick a time', go: () => goStep('plan', 'book') };
+    // the film is the whole panel: no buttons around it, booking happens inside the film (Simon, 4 Dec)
     return {};
   },
 };
@@ -1485,7 +1493,7 @@ addEventListener('blur', () => setTimeout(() => {
 ACT.website = {
   onStep(step) { if (step === 'request') mountBooking(document.getElementById('wBook'), 'free-website-design', 'Website request from simonkertonegoro.com: a free website design.'); },
   foot(step) {
-    if (step === 'film') return { site: ['https://finalpiece.ai/your-website', 'Visit site'], cta: 'Plan your website with us', go: () => goStep('website', 'request') };
+    // the film is the whole panel: no buttons around it, booking happens inside the film (Simon, 4 Dec)
     return {};
   },
 };
@@ -1494,14 +1502,14 @@ ACT.website = {
 ACT.trustpager = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('tBook'), 'demo-setup', 'Demo request from simonkertonegoro.com: I would like to see TrustPager.'); },
   foot(step) {
-    if (step === 'film') return { site: ['https://trustpager.com', 'Visit site'], cta: 'Book a free demo', go: () => goStep('trustpager', 'book') };
+    // the film is the whole panel: no buttons around it, booking happens inside the film (Simon, 4 Dec)
     return {};
   },
 };
 ACT.finalpiece = {
   onStep(step) { if (step === 'book') mountBooking(document.getElementById('fBook'), 'demo-setup', 'Call request from simonkertonegoro.com: custom software and AI (FinalPiece AI).'); },
   foot(step) {
-    if (step === 'film') return { site: ['https://finalpiece.ai', 'Visit site'], cta: 'Book a free call', go: () => goStep('finalpiece', 'book') };
+    // the film is the whole panel: no buttons around it, booking happens inside the film (Simon, 4 Dec)
     return {};
   },
 };
