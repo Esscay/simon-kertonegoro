@@ -791,6 +791,12 @@
   }
 
   /* ---------- Android fixes (4 Dec) ---------- */
+  /* the cover over a film while it starts: the film's own dark intro colours, no spinner; fades out in 200 ms once the
+     film has drawn real frames (coverFilm / uncoverFilm) */
+  .film-box { position: relative; }
+  .film-cover { position: absolute; z-index: 2; pointer-events: none; opacity: 0; visibility: hidden;
+    background: radial-gradient(60% 42% at 50% 40%, #143b43, #0a2229 55%, #040d11); transition: opacity .2s ease, visibility 0s .2s; }
+  .film-cover.on { opacity: 1; visibility: visible; transition: none; }
   .still .stage *, .still .stage *::before, .still .stage *::after { animation-play-state: paused !important; }
   /* while the times load, the card already has its final layout: quiet day and time tiles stand where the real ones land,
      so the panel never jumps (F6); the loading words stay for screen readers */
@@ -1866,6 +1872,25 @@ function dropFilm(f) {
   f.replaceWith(fresh);
   filmFrames = filmFrames.map(x => x === f ? fresh : x);
 }
+const coverRO = new ResizeObserver(es => es.forEach(e => placeCover(e.target)));
+function placeCover(f) {
+  const c = f.parentElement && f.parentElement.querySelector('.film-cover');
+  if (!c) return;
+  Object.assign(c.style, { left: f.offsetLeft + 'px', top: f.offsetTop + 'px', width: f.offsetWidth + 'px', height: f.offsetHeight + 'px', borderRadius: getComputedStyle(f).borderRadius });
+}
+function coverFilm(f) {
+  let c = f.parentElement.querySelector('.film-cover');
+  if (!c) { c = document.createElement('div'); c.className = 'film-cover'; c.setAttribute('aria-hidden', 'true'); f.parentElement.appendChild(c); }
+  placeCover(f); coverRO.observe(f);
+  c.classList.add('on');
+  // a cap in case the film never reports at all
+  clearTimeout(f._coverT); f._coverT = setTimeout(() => uncoverFilm(f), 6000);
+}
+function uncoverFilm(f) {
+  clearTimeout(f._coverT); f._coverT = 0;
+  const c = f.parentElement && f.parentElement.querySelector('.film-cover');
+  if (c) c.classList.remove('on');
+}
 function syncFilms() {
   filmFrames.slice().forEach(f => {
     const view = f.closest('.act-view'), live = cur === view.dataset.act && stepOf(cur) === 'film';
@@ -1873,6 +1898,9 @@ function syncFilms() {
     if (live && f.dataset.on !== '1') {
       // the frame takes the film's known shape at once, so the film's first layout is already its final one
       f.dataset.on = '1'; f._t0 = performance.now(); fitFilm(f); f.src = url;
+      // a calm cover in the film's own dark intro colours sits over the frame until the film says real frames are on
+      // screen ('shown'), so its loading spinner and a paused first frame never show; 2.5 s at most
+      coverFilm(f);
     }
     else if (!live && f.dataset.on === '1') dropFilm(f);
   });
@@ -1903,6 +1931,9 @@ addEventListener('message', e => {
   // The film starts listening for the hello only once it has loaded, which can be after the frame's load event:
   // its 'ready' message is the sure moment, so the hello goes again then.
   if (e.data.type === 'trustpager:webfilm.ready' && f.dataset.on === '1' && f._minAspect === undefined) { f.contentWindow.postMessage({ type: 'trustpager:webfilm.hello', visitorId }, FILM_ORIGIN); return; }
+  if (e.data.type === 'trustpager:webfilm.shown') { if (f.dataset.on === '1') uncoverFilm(f); return; }
+  // the 2.5 s fallback counts from the film's own start (its ready message), not from when the frame began loading
+  if (e.data.type === 'trustpager:webfilm.ready' && f.dataset.on === '1' && f._coverT) { clearTimeout(f._coverT); f._coverT = setTimeout(() => uncoverFilm(f), 2500); }
   if (e.data.type !== 'trustpager:webfilm.size') return;
   const a = Number(e.data.minAspect);
   if (!(a > 0 && a < 10)) return;
