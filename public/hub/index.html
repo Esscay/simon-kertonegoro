@@ -848,6 +848,19 @@
     .act-view.booking:not(.tall) > .bk-act { bottom: -20px; margin: 6px -24px -20px; padding: 12px 24px 12px; }
     .act-view:not(.tall) .ob .bk-days { container: days / inline-size; }
     .act-view:not(.tall) .ob .bk-day { width: calc((100% - 6px) / 2); }
+  }
+  /* phones (Simon, 5 Dec: "too crowded"): one column of short cards, no tags, no info box under them (a tap opens the card
+     straight away), and a smaller title so the painting keeps its room */
+  @media (max-aspect-ratio: 1/1) {
+    h1 { font-size: clamp(34px, 10.4vw, 72px); }
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    .col, .col:nth-child(n) { grid-template-rows: auto 52px 52px; gap: 8px; }
+    .card .chip { display: none; }
+    .card .txt { left: 14px; right: 14px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+    .card .name { font-size: clamp(16px, 4.6vw, 21px); }
+    .card .ben { -webkit-line-clamp: 1; margin-top: 2px; font-size: 12px; }
+    .card .band { height: 100%; background: linear-gradient(90deg, rgba(4,20,26,.94) 0%, rgba(4,20,26,.78) 55%, rgba(4,20,26,.35) 100%); }
+    .info { display: none; }
     @container days (min-width: 230px) { .act-view:not(.tall) .ob .bk-day { width: calc((100% - 12px) / 3); } }
     @container days (min-width: 286px) { .act-view:not(.tall) .ob .bk-day { width: calc((100% - 18px) / 4); } }
     @container days (min-width: 342px) { .act-view:not(.tall) .ob .bk-day { width: calc((100% - 24px) / 5); } }
@@ -1079,9 +1092,10 @@ function fit() {
   } else {
     // tall: the couple's heads (frame y 250) sit a clear gap under the title, the dock covers them from the hips down
     const dockTop = vh - dock.offsetHeight, titleBottom = document.querySelector('.head').getBoundingClientRect().bottom;
-    const band = dockTop - titleBottom - 28;
-    scale = Math.max(vw / W * 1.05, band / 300, (titleBottom + 28) / 250);
-    offY = titleBottom + 28 - 250 * scale;
+    // the heads sit right under the title (Simon, 5 Dec: gap 28px down to 8px)
+    const gap = 8, band = dockTop - titleBottom - gap;
+    scale = Math.max(vw / W * 1.05, band / 300, (titleBottom + gap) / 250);
+    offY = titleBottom + gap - 250 * scale;
     offX = Math.min(0, Math.max(vw - W * scale, vw * 0.4 - 335 * scale));
   }
   world.style.transform = `translate(${offX}px, ${offY}px) scale(${scale})`;
@@ -1106,13 +1120,17 @@ function frame(now) {
   if (now - lastMove > 2500) { const t = now / 1000; tx = Math.sin(t * 0.23) * 0.55; ty = Math.sin(t * 0.17) * 0.3; }
   mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
   const settle = reduce ? 0 : 1 - ease(Math.min(1, (now - t0) / 2400));
+  // phones: the sky and its sun glow hold still once the opening settles. The glow is a soft-light blend over the whole
+  // enlarged sky, and moving it every frame made a phone redraw that sky over and over, which flickered (Simon, 5 Dec).
+  const calmSky = settle === 0 && innerWidth / innerHeight < 1;
   for (const L of layers) {
+    if (calmSky && L.el.id === 'L-sky') continue;
     const k = 1 + L.zoom * 0.4 * settle, [ox, oy] = L.origin;
-    L.el.style.transformOrigin = `${ox}px ${oy}px`;
+    if (settle > 0 || !L.el.style.transformOrigin) L.el.style.transformOrigin = `${ox}px ${oy}px`;
     // parallax limits: city about 4px, people about 6px, front plants about 12px
     L.el.style.transform = `translate(${(-mx * L.depth * 10).toFixed(2)}px, ${(-my * L.depth * 5).toFixed(2)}px) scale(${k})`;
   }
-  sun.style.setProperty('--sx', (70 - mx * 6) + '%');
+  if (!calmSky) sun.style.setProperty('--sx', (70 - mx * 6) + '%');
   drawMotes(now); placeLink(false);
   requestAnimationFrame(frame);
 }
@@ -1251,8 +1269,10 @@ cards.forEach((c, i) => {
     // a modified click opens the activity in a new tab through its own link
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
     e.preventDefault();
-    // touch: a tap picks the card; the labelled button underneath opens it
-    if (lastPointer !== 'mouse' && e.detail !== 0) { select(i, 'touch'); lastPointer = 'mouse'; return; }
+    // touch on a wide screen: a tap picks the card and the labelled button underneath opens it;
+    // phones have no info box (Simon, 5 Dec), so there a tap opens the card straight away
+    if (lastPointer !== 'mouse' && e.detail !== 0 && !isTall()) { select(i, 'touch'); lastPointer = 'mouse'; return; }
+    lastPointer = 'mouse';
     select(i); openAct(ITEMS[i].act, { push: true, from: c });
   });
 });
