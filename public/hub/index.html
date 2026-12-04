@@ -812,6 +812,9 @@
   @media (pointer: coarse) {
     .panel .p-body { scrollbar-width: none; }
     .panel .p-body::-webkit-scrollbar { display: none; }
+    /* the booking is in place on the sheet's first frame (no fade-in step while the sheet grows), in both orientations:
+       a fade that only portrait switched off restarted on every turn to landscape, leaving the body empty for 0.3 s */
+    .act-view.booking .step[data-step="book"], .act-view.booking .step[data-step="request"] { animation: none; }
     /* the day strip gives the picked day's glow room to stay round: 24px above and below, 6px at the sides (the same as
        the gap to the next day, so no part of a further day ever shows); the glow is kept inside those 6px */
     .ob .bk-strip { padding: 24px 6px; margin: -24px -6px; scroll-padding: 0 6px; }
@@ -820,8 +823,7 @@
   @media (max-aspect-ratio: 1/1) {
     /* the film snaps to its booking size in one step instead of gliding through other shapes (F6) */
     .act-view.booking .film-box iframe { transition: none; }
-    /* the booking is in place on the sheet's first frame (no fade-in step while the sheet grows) */
-    .act-view.booking .step[data-step="book"], .act-view.booking .step[data-step="request"] { animation: none; }
+
     /* the day strip shows whole days only: the tiles share the strip's width (44px arrows and 6px gaps either side) */
     .ob .bk-days { container: days / inline-size; }
     .ob .bk-day { width: calc((100% - 18px) / 4); }
