@@ -26,7 +26,7 @@
     --pad: clamp(16px, 2.4vw, 40px); --cut: 8px; --ease: cubic-bezier(.2,.9,.2,1);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #44cece; color: #fff; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #04181E; color: #fff; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   body { height: 100vh; height: 100dvh; }
   a { color: inherit; }
   .cut { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
@@ -792,10 +792,6 @@
 
   /* ---------- Android fixes (4 Dec) ---------- */
   .still .stage *, .still .stage *::before, .still .stage *::after { animation-play-state: paused !important; }
-  /* a film's frame takes its final shape before the film shows: the frame stays a dark box until the film's first size
-     message (or a short fallback), then the film fades in, so its first wide layout never shows (F7) */
-  .film-box iframe.wait { filter: brightness(0); }
-  .film-box iframe { transition: filter .25s ease; }
   /* while the times load, the card already has its final layout: quiet day and time tiles stand where the real ones land,
      so the panel never jumps (F6); the loading words stay for screen readers */
   .bk.loading .bk-body { display: block; } .bk.loading .bk-wait { display: flex; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -804,14 +800,28 @@
   @keyframes bkPulse { from { opacity: .7; } to { opacity: 1; } }
   .bk-day.bk-ph, .bk-time.bk-ph { background: rgba(255,255,255,.09); }
   .bk-act { grid-column: 1 / -1; display: grid; }
+  /* touch screens: the main button bar lives at the end of the panel's view (mountBooking moves it there) and is pinned to
+     the bottom of the visible sheet while booking is open; it goes once the call is booked */
+  .act-view > .bk-act { display: none; }
+  .act-view.booking:not(.tall) > .bk-act { display: grid; position: sticky; bottom: 0; z-index: 2; flex: none;
+    background: linear-gradient(180deg, rgba(5,27,34,0), #051B22 14px); }
+  .act-view > .bk-act .bk-go { justify-self: stretch; min-width: 0; }
+  .act-view:has(.bk.booked) > .bk-act, .act-view:has(.bk.failed) > .bk-act { display: none; }
+  .act-view:has(.bk.sending) > .bk-act .bk-go { opacity: .7; pointer-events: none; }
   /* touch screens: no scrollbar anywhere (the slim one read as an olive strip down the panel's right edge) */
   @media (pointer: coarse) {
     .panel .p-body { scrollbar-width: none; }
     .panel .p-body::-webkit-scrollbar { display: none; }
+    /* the day strip gives the picked day's glow room to stay round: 24px above and below, 6px at the sides (the same as
+       the gap to the next day, so no part of a further day ever shows); the glow is kept inside those 6px */
+    .ob .bk-strip { padding: 24px 6px; margin: -24px -6px; scroll-padding: 0 6px; }
+    .ob .bk-day[aria-pressed="true"] { box-shadow: 0 8px 16px -8px rgba(255,170,90,.55); }
   }
   @media (max-aspect-ratio: 1/1) {
     /* the film snaps to its booking size in one step instead of gliding through other shapes (F6) */
-    .act-view.booking .film-box iframe { transition: filter .25s ease; }
+    .act-view.booking .film-box iframe { transition: none; }
+    /* the booking is in place on the sheet's first frame (no fade-in step while the sheet grows) */
+    .act-view.booking .step[data-step="book"], .act-view.booking .step[data-step="request"] { animation: none; }
     /* the day strip shows whole days only: the tiles share the strip's width (44px arrows and 6px gaps either side) */
     .ob .bk-days { container: days / inline-size; }
     .ob .bk-day { width: calc((100% - 18px) / 4); }
@@ -820,11 +830,14 @@
     @container days (min-width: 514px) { .ob .bk-day { width: calc((100% - 36px) / 7); } }
     /* the main button stays in reach at the bottom of the sheet while the visitor picks and types; fields scroll clear of it */
     .panel.booking .p-body { scroll-padding-bottom: 84px; }
-    .ob .bk-act { position: sticky; bottom: 0; z-index: 2; margin: 6px -12px -12px; padding: 14px 12px 12px; border-radius: 0 0 18px 18px;
-      background: linear-gradient(180deg, rgba(5,27,34,0), #051B22 14px); }
+    /* sticky stops at the body's padding, so the bar reaches past it to sit on the sheet's very bottom edge */
+    .act-view.booking:not(.tall) > .bk-act { bottom: calc(-14px - env(safe-area-inset-bottom)); margin: 6px -14px calc(-14px - env(safe-area-inset-bottom)); padding: 14px 26px calc(12px + env(safe-area-inset-bottom)); }
   }
   /* a turned phone (wide, touch): whole days only as well, with the smaller 28px arrows */
   @media (min-aspect-ratio: 1/1) and (pointer: coarse) {
+    /* the main button is pinned to the bottom of the visible sheet here too */
+    .panel.booking .p-body { scroll-padding-bottom: 76px; }
+    .act-view.booking:not(.tall) > .bk-act { bottom: -20px; margin: 6px -24px -20px; padding: 12px 24px 12px; }
     .act-view:not(.tall) .ob .bk-days { container: days / inline-size; }
     .act-view:not(.tall) .ob .bk-day { width: calc((100% - 6px) / 2); }
     @container days (min-width: 230px) { .act-view:not(.tall) .ob .bk-day { width: calc((100% - 12px) / 3); } }
@@ -1472,8 +1485,13 @@ function mountBooking(box, slug, message, onBooked) {
   const card = $('.bk'), strip = $('.bk-strip'), times = $('.bk-times'), form = $('.bk-form'), err = $('.bk-err');
   $('.bk-tz').textContent = 'Your time: ' + tzLabel();
   // the main button names the booking once a time is picked, and says what is missing before that
+  // the main button submits this form from wherever it sits: on touch screens it moves out of the form to the end of
+  // the panel's view, where it can stay pinned to the bottom of the visible sheet in either orientation
+  const goBtn = $('.bk-go');
+  form.id = 'bkf-' + (box.id || slug); goBtn.setAttribute('form', form.id);  // one id per card (two cards book demo-setup)
+  if (matchMedia('(pointer: coarse)').matches && box.closest('.act-view')) box.closest('.act-view').appendChild($('.bk-act'));
   const syncGo = () => {
-    const b = $('.bk-go'), t = b.querySelector('span');
+    const b = goBtn, t = b.querySelector('span');
     if (st.busy) return;
     b.setAttribute('aria-disabled', String(!st.slot));
     t.textContent = st.slot ? (t.dataset.label || 'Book my free call') : 'Pick a time first';
@@ -1519,7 +1537,7 @@ function mountBooking(box, slug, message, onBooked) {
     if (!form.elements.name.value.trim()) setTimeout(() => form.elements.name.focus({ preventScroll: true }), 60);
     // where the panel is shorter than the card (booking below a wide film on a short screen), bring the main button into view
     setTimeout(() => {
-      const sc = box.closest('.p-body'), go = $('.bk-go');
+      const sc = box.closest('.p-body'), go = goBtn;
       if (!sc || sc.scrollHeight <= sc.clientHeight) return;
       const over = go.getBoundingClientRect().bottom + 12 - sc.getBoundingClientRect().bottom;
       if (over > 0) sc.scrollBy({ top: over, behavior: 'smooth' });
@@ -1601,7 +1619,7 @@ function mountBooking(box, slug, message, onBooked) {
       if (el.required && !v) { err.textContent = 'Please answer "' + el.parentElement.firstChild.textContent + '".'; el.focus(); return; }
       if (v) answers[el.dataset.key] = v;
     }
-    st.busy = true; card.classList.add('sending'); $('.bk-go span').textContent = 'Booking';
+    st.busy = true; card.classList.add('sending'); goBtn.querySelector('span').textContent = 'Booking';
     const s = st.slot;
     const body = { date: s.bDate, time: s.bTime, fullName: name, email, timezone: VTZ, form_answers: answers };
     if (phone) body.phone = phone;
@@ -1784,9 +1802,13 @@ function noteAnchor() {
   const v = curView(); bodyAnchor = null;
   if (!v) return;
   const top = pBody.getBoundingClientRect().top;
-  const parts = [v.querySelector('.film-box'), ...v.querySelectorAll('.ob .offer, .ob .bk-step, .ob .bk-f')].filter(e => e && e.getClientRects().length);
-  // the first piece with at least half of it still showing below the body's top edge
-  for (const e of parts) { const r = e.getBoundingClientRect(); if (r.bottom > top + r.height / 2) { bodyAnchor = { el: e, off: Math.min(0, r.top - top) }; return; } }
+  const bottom = pBody.getBoundingClientRect().bottom;
+  const book = [...v.querySelectorAll('.ob .offer, .ob .bk-step, .ob .bk-f')].filter(e => e.getClientRects().length);
+  // with booking open, the booking is what the visitor is working in: the first booking piece mostly in view wins
+  // (the film above it only when no booking piece shows); otherwise the first piece mostly in view
+  const seen = e => { const r = e.getBoundingClientRect(); return r.bottom > top + r.height / 2 && r.top < bottom - Math.min(r.height / 2, 40); };
+  const hit = book.find(seen) || [v.querySelector('.film-box')].find(e => e && e.getClientRects().length && seen(e));
+  if (hit) bodyAnchor = { el: hit, off: Math.min(0, hit.getBoundingClientRect().top - top) };
 }
 pBody.addEventListener('scroll', noteAnchor, { passive: true });
 function restoreAnchor() {
@@ -1795,11 +1817,19 @@ function restoreAnchor() {
   if (!bodyAnchor || bodyAnchor.el.classList.contains('film-box') || !bodyAnchor.el.getClientRects().length) { pBody.scrollTop = 0; return; }
   pBody.scrollTop += bodyAnchor.el.getBoundingClientRect().top - pBody.getBoundingClientRect().top - bodyAnchor.off;
 }
-addEventListener('resize', () => {
-  const t = isTall();
-  if (t !== lastTall) { lastTall = t; turnUntil = performance.now() + 900; }
-  if (cur && performance.now() < turnUntil) restoreAnchor();
-});
+// a turn is applied as the browser settles: on every resize and body size change in the next 1.5 s, and on the two
+// frames after each, so the last layout (address bar, dvh, film size) is the one the anchor is restored in
+function settleAnchor() {
+  if (!cur || performance.now() > turnUntil) return;
+  restoreAnchor();
+  requestAnimationFrame(() => { if (!cur) return; restoreAnchor(); requestAnimationFrame(() => cur && restoreAnchor()); });
+}
+function turned() { const t = isTall(); if (t === lastTall) return; lastTall = t; turnUntil = performance.now() + 1500; settleAnchor(); [250, 600, 1000, 1400].forEach(ms => setTimeout(settleAnchor, ms)); }
+addEventListener('resize', () => { turned(); settleAnchor(); });
+addEventListener('orientationchange', () => setTimeout(turned, 0));
+// outside a turn, any change in the body's content (booking opening, the times landing) notes what is in view again
+const anchorRO = new ResizeObserver(() => { if (performance.now() < turnUntil) settleAnchor(); else noteAnchor(); });
+anchorRO.observe(pBody); views.forEach(v => anchorRO.observe(v));
 
 // ---------- AI Automation Plan: a free call with Simon ----------
 let planBooked = false;
@@ -1839,9 +1869,8 @@ function syncFilms() {
     const view = f.closest('.act-view'), live = cur === view.dataset.act && stepOf(cur) === 'film';
     const url = FILM_ORIGIN + '/film/' + encodeURIComponent(f.dataset.film) + '?embed=1&autoplay=1';
     if (live && f.dataset.on !== '1') {
-      // the frame takes the film's known shape at once and stays dark until the film reports its size (revealFilm)
-      f.dataset.on = '1'; f._t0 = performance.now(); f.classList.add('wait'); fitFilm(f); f.src = url;
-      clearTimeout(f._revealT); f._revealT = setTimeout(() => revealFilm(f), 4000);
+      // the frame takes the film's known shape at once, so the film's first layout is already its final one
+      f.dataset.on = '1'; f._t0 = performance.now(); fitFilm(f); f.src = url;
     }
     else if (!live && f.dataset.on === '1') dropFilm(f);
   });
@@ -1856,11 +1885,6 @@ const tallScreen = matchMedia('(max-aspect-ratio: 1/1)');
 // films.js gives the four hub films the shape range 9:16 to 16:9; data-min-aspect carries it so the frame has its final
 // shape before the film's own size message arrives (that message still decides)
 const minAspectOf = f => Number(f._minAspect !== undefined ? f._minAspect : f.dataset.minAspect);
-function revealFilm(f) {
-  clearTimeout(f._revealT);
-  if (!f.classList.contains('wait')) return;
-  requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('wait')));
-}
 function fitFilm(f) {
   const a = minAspectOf(f);
   f.style.aspectRatio = tallScreen.matches && a > 0 && a < 16 / 9 ? String(Math.max(PHONE_MIN_ASPECT, Math.min(16 / 9, a))) : '';
@@ -1881,8 +1905,6 @@ addEventListener('message', e => {
   const a = Number(e.data.minAspect);
   if (!(a > 0 && a < 10)) return;
   f._minAspect = a; fitFilm(f); syncTall();
-  // the film lays out for the frame it now has; show it a moment later, already in its final shape
-  clearTimeout(f._revealT); f._revealT = setTimeout(() => revealFilm(f), 150);
 });
 tallScreen.addEventListener('change', () => filmFrames.forEach(fitFilm));
 
