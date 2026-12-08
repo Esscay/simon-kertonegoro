@@ -134,6 +134,14 @@
   .dock { margin-top: clamp(16px, 3vh, 34px); flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .col { display: grid; grid-template-rows: auto 1fr 1fr; min-height: 0; gap: 12px; }
+  /* two half-height cards share one row: Business Growth Plan over AI Automation Plan (Simon, 9 Dec) */
+  .pair { display: grid; grid-template-rows: 1fr 1fr; gap: inherit; min-height: 0; }
+  .card.half .txt { bottom: 10px; }
+  .card.half .chip { top: 10px; }
+  .card.half .brand-bg .mark { width: 34%; top: -30%; right: 2%; }
+  /* a half card keeps its chip only when there is room for it above the name */
+  .card.half { container-type: size; }
+  @container (max-height: 118px) { .card.half .chip { display: none; } }
   .col h2 { margin: 0; display: flex; align-items: center; justify-content: space-between; font: 800 13px/1 Archivo, sans-serif; font-stretch: 110%; letter-spacing: .2em; text-transform: uppercase; color: #fff;
     padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.22); opacity: 0; }
   .col h2 small { font: 600 11px Inter; letter-spacing: .06em; text-transform: none; color: rgba(255,255,255,.62); }
@@ -191,6 +199,7 @@
   .tp .brand-bg { background: #11191A; }
   .fp .brand-bg { background: #070B1E; }
   .plan .brand-bg { background: #1a1206; }
+  .growth .brand-bg { background: #0a0b22; }
   .card .txt .logo { display: block; height: clamp(20px, 1.9vw, 30px); width: auto; margin-bottom: 1px; filter: drop-shadow(0 2px 10px rgba(0,0,0,.5)); }
   .fp .txt .logo { height: clamp(32px, 3vw, 48px); margin-bottom: -4px; filter: brightness(1.75) saturate(1.1) drop-shadow(0 2px 10px rgba(0,0,0,.6)); }
   .brand-bg .mark { position: absolute; right: -4%; top: -14%; width: 60%; height: auto; opacity: .5; transform: rotate(-8deg); transition: transform .6s var(--ease), opacity .3s;
@@ -253,6 +262,8 @@
     .card .txt { left: 10px; right: 10px; bottom: 9px; }
     .card .chip { left: 8px; top: 8px; font-size: 9.5px; padding: 5px 6px; }
     .card .txt .logo { height: 19px; } .fp .card .txt .logo, .card.fp .txt .logo { height: 29px; margin-bottom: -3px; }
+    .card.half .chip, .card.half .ben { display: none; }
+    .card.half .txt { bottom: auto; top: 50%; transform: translateY(-50%); }
     .info { height: 138px; margin-top: 12px; flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; padding: 0 12px 0 14px; }
     .info .desc { font-size: 14px; margin-top: 6px; }
     .info .what { flex: none; }
@@ -289,6 +300,7 @@
     .col { gap: 8px; } .col h2 { padding-bottom: 7px; font-size: 12px; }
   }
   @media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+    .card.half .ben { display: none; }
     .menu { top: calc(var(--pad) * .6 + 52px); bottom: var(--pad); }
     .hints { display: none; }
     .quest { font-size: 11px; }
@@ -889,6 +901,7 @@
       <div class="wash" id="wash"></div>
       <div class="pool" id="pool"></div>
       <i class="beacon" data-wide="522,580,70,44" data-tall="217,300,24,120"></i>
+      <i class="beacon" data-wide="610,392,22,150" data-tall="470,420,22,110"></i>
       <i class="beacon" data-wide="368,212,26,150" data-tall="190,214,34,170"></i>
       <i class="beacon" data-wide="507,362,30,150" data-tall="507,362,30,150"></i>
       <i class="beacon" data-wide="568,452,36,60" data-tall="368,212,26,150"></i>
@@ -935,7 +948,24 @@
             <span class="ring"></span><span class="run"></span>
           </div></div>
         </a>
-        <a class="card plan cut" data-i="1" style="--n:1" href="#plan" aria-label="AI Automation Plan. Free strategy. Know what to automate first. Get your free plan">
+        <div class="pair">
+        <a class="card growth half cut" data-i="1" style="--n:1" href="#growth" aria-label="Business Growth Plan. Free strategy session. Know what to tackle first. Get your free plan">
+          <div class="lift"><div class="body cut">
+            <div class="brand-bg">
+              <span class="glow" style="left:-60px;top:-110px;width:260px;height:260px;background:radial-gradient(circle, rgba(47,153,253,.5) 0%, rgba(47,153,253,0) 70%)"></span>
+              <span class="glow" style="right:-70px;top:-120px;width:300px;height:300px;background:radial-gradient(circle, rgba(209,70,253,.45) 0%, rgba(116,117,253,.14) 45%, rgba(116,117,253,0) 70%)"></span>
+              <svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="grg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f99fd"/><stop offset=".5" stop-color="#7475fd"/><stop offset="1" stop-color="#d146fd"/></linearGradient></defs>
+              <rect x="34" y="120" width="30" height="50" rx="6" fill="url(#grg)"/><rect x="85" y="86" width="30" height="84" rx="6" fill="url(#grg)"/><rect x="136" y="48" width="30" height="122" rx="6" fill="url(#grg)"/>
+              <path d="M38 98 L96 58 L122 72 L168 26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+              <path d="M146 24 H170 V48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>
+            </div>
+            <div class="band"></div><div class="glare"></div>
+            <span class="chip">Free Strategy Session</span>
+            <div class="txt"><h3 class="name">Business Growth Plan</h3><p class="ben">Know what to tackle first</p></div>
+            <span class="ring"></span><span class="run"></span>
+          </div></div>
+        </a>
+        <a class="card plan half cut" data-i="2" style="--n:2" href="#plan" aria-label="AI Automation Plan. Free strategy. Know what to automate first. Get your free plan">
           <div class="lift"><div class="body cut">
             <div class="brand-bg">
               <span class="glow" style="right:-80px;top:-100px;width:300px;height:300px;background:radial-gradient(circle, rgba(255,195,90,.55) 0%, rgba(255,159,63,.16) 45%, rgba(255,159,63,0) 70%)"></span>
@@ -951,11 +981,12 @@
             <span class="ring"></span><span class="run"></span>
           </div></div>
         </a>
+        </div>
       </div>
 
       <div class="col" role="group" aria-labelledby="h-services">
         <h2 id="h-services">Services <small>Built with you</small></h2>
-        <a class="card tp cut" data-i="2" style="--n:2" href="#trustpager" aria-label="TrustPager. Business CRM. Leads, bookings and follow-ups. See TrustPager">
+        <a class="card tp cut" data-i="3" style="--n:3" href="#trustpager" aria-label="TrustPager. Business CRM. Leads, bookings and follow-ups. See TrustPager">
           <div class="lift"><div class="body cut">
             <div class="brand-bg">
               <span class="glow" style="right:-70px;top:-90px;width:300px;height:300px;background:radial-gradient(circle, rgba(34,211,238,.55) 0%, rgba(24,177,196,.14) 45%, rgba(24,177,196,0) 70%)"></span>
@@ -971,7 +1002,7 @@
             <span class="ring"></span><span class="run"></span>
           </div></div>
         </a>
-        <a class="card fp cut" data-i="3" style="--n:3" href="#finalpiece" aria-label="FinalPiece AI. Custom software. Software built for how you work. See FinalPiece AI">
+        <a class="card fp cut" data-i="4" style="--n:4" href="#finalpiece" aria-label="FinalPiece AI. Custom software. Software built for how you work. See FinalPiece AI">
           <div class="lift"><div class="body cut">
             <div class="brand-bg">
               <span class="glow" style="left:-70px;top:-100px;width:280px;height:280px;background:radial-gradient(circle, rgba(59,130,246,.55) 0%, rgba(59,130,246,0) 70%)"></span>
@@ -1006,6 +1037,16 @@
     <div class="p-titles"><div class="p-kind" id="pKind"></div><h2 class="p-title" id="pTitle" tabindex="-1"></h2></div>
   </div>
   <div class="p-body" id="pBody">
+
+    <!-- Business Growth Plan: the strategy session film, then a free call with Simon -->
+    <div class="act-view" data-act="growth">
+      <div class="step on" data-step="film">
+        <div class="film-box"><iframe class="film" data-film="business-strategy-session" data-min-aspect="0.5625" title="Free Business Strategy Session: the film" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></div>
+      </div>
+      <div class="step" data-step="book">
+        <div class="ob"><aside class="offer" data-offer></aside><div class="ob-main"><div class="book-box" id="gBook"></div></div><button type="button" class="ob-close" aria-label="Close booking"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+      </div>
+    </div>
 
     <!-- AI Automation Plan: the plan film, then a free call with Simon -->
     <div class="act-view" data-act="plan">
@@ -1176,11 +1217,20 @@ sfxBtn.onclick = () => { sound = !sound; try { localStorage.setItem('sk-sfx', so
 // ---------- the menu: one card is always picked, its details sit in the info bar ----------
 const ITEMS = [
   { act: 'website', kind: 'Free tool · Website Designs', title: 'Your free website', desc: "Watch the film, pick a real design, and see what your website can do.", cta: 'Watch the film', color: '255,176,110' },
+  { act: 'growth', kind: 'Free · Business Growth Plan', title: 'Get your free Growth Plan', desc: "A free 30 minute call with me. We find what's holding your business back and agree the first step.", cta: 'Get your free plan', color: '209,70,253' },
   { act: 'plan', kind: 'Free · AI Automation Plan', title: 'Get your free plan', desc: "A free 30 minute call with me. You leave with a plan for what to hand to AI first.", cta: 'Get your free plan', color: '255,195,90' },
   { act: 'trustpager', kind: 'Service · TrustPager', title: 'TrustPager', desc: "Your whole business in one place: customers, bookings, quotes, invoices and follow-ups.", cta: 'See TrustPager', color: '46,230,240' },
   { act: 'finalpiece', kind: 'Service · FinalPiece AI', title: 'FinalPiece AI', desc: "Custom software and AI, built around how you run your business.", cta: 'See FinalPiece AI', color: '168,123,255' },
 ];
-const ACTS = { website: 0, plan: 1, trustpager: 2, finalpiece: 3 };
+const ACTS = { website: 0, growth: 1, plan: 2, trustpager: 3, finalpiece: 4 };
+// arrow keys move between the cards as they sit: Website Designs over the two half cards on the left, TrustPager over FinalPiece AI on the right
+const NAV = [
+  { down: 1, right: 3 },
+  { up: 0, down: 2, right: 4 },
+  { up: 1, right: 4 },
+  { left: 0, down: 4 },
+  { up: 3, left: 1 },
+];
 const grid = document.getElementById('grid'), cards = [...document.querySelectorAll('.card')], toast = document.getElementById('toast');
 const info = document.getElementById('info'), kindEl = document.getElementById('kind'), descEl = document.getElementById('desc'), cta = document.getElementById('cta'), ctaLabel = document.getElementById('ctaLabel');
 let sel = -1, swapT = 0, toastT = 0;
@@ -1211,7 +1261,7 @@ function placeLink(measure) {
   const b = beacons[sel].getBoundingClientRect(), c = cards[sel].getBoundingClientRect(), tall = innerWidth / innerHeight < 1;
   const x1 = b.left, y1 = b.top;
   let x2, y2, d;
-  const r = 6, cy = c.top + c.height / 2, right = sel >= 2;
+  const r = 6, cy = c.top + c.height / 2, right = sel >= 3;
   if (!tall) {
     const a = cards[0].getBoundingClientRect(), bb = cards[1].getBoundingClientRect();
     if (!right) {
@@ -1280,16 +1330,16 @@ cta.addEventListener('click', () => { if (sel >= 0) openAct(ITEMS[sel].act, { pu
 info.addEventListener('click', e => { if (!e.target.closest('#cta')) cta.click(); });
 addEventListener('keydown', e => {
   if (cur) return;
-  const map = { ArrowDown: [0, 1], ArrowUp: [0, -1], ArrowRight: [1, 0], ArrowLeft: [-1, 0] }[e.key];
-  if (!map) return;
+  const dir = { ArrowDown: 'down', ArrowUp: 'up', ArrowRight: 'right', ArrowLeft: 'left' }[e.key];
+  if (!dir) return;
   e.preventDefault();
-  const at = sel < 0 ? 0 : sel, col = Math.floor(at / 2), row = at % 2;
-  select(Math.max(0, Math.min(1, col + map[0])) * 2 + Math.max(0, Math.min(1, row + map[1])), 'key');
+  const at = sel < 0 ? 0 : sel, to = NAV[at][dir];
+  select(to === undefined ? at : to, 'key');
 });
 
 // ======================================================================================================
 // Activities: each menu item opens a useful thing to do right here, in one panel. #website, #trustpager,
-// #finalpiece and #plan link straight to them; Back to menu, Escape and the browser's Back all return.
+// #finalpiece, #growth and #plan link straight to them; Back to menu, Escape and the browser's Back all return.
 // ======================================================================================================
 const panel = document.getElementById('panel'), pKind = document.getElementById('pKind'), pTitle = document.getElementById('pTitle'), pBody = document.getElementById('pBody');
 const pBack = document.getElementById('pBack'), pNote = document.getElementById('pNote'), pCta = document.getElementById('pCta'), pCtaLabel = document.getElementById('pCtaLabel');
@@ -1683,6 +1733,8 @@ function mountBooking(box, slug, message, onBooked) {
 const OFFER = {
   website: { line: 'See how your new website could look.', facts: ['Free design preview', '30 minute video call', 'With Simon'], cta: 'Book my free call', step: 'request',
     title: 'Your free website design call', cover: 'Your business, your customers and what your website needs to do.', leave: 'A clearer direction for your website design.', who: 'Meet with Simon to plan your design preview.' },
+  growth: { line: 'Know what to tackle first.', facts: ['Free Business Growth Plan', 'Free 30 minute video call', 'With Simon'], cta: 'Book my free call', step: 'book',
+    title: 'Your free Business Strategy call', cover: 'Getting enough leads, turning leads into sales and delivering your jobs profitably.', leave: 'Your Growth Plan within 24 hours, free to keep.', who: 'Simon will work through the priorities with you.' },
   plan: { line: 'Know what to automate first.', facts: ['A plan for your business', 'Free 30 minute video call', 'With Simon'], cta: 'Book my free call', step: 'book',
     title: 'Your free AI Automation Plan call', cover: 'The repetitive jobs in your week, what needs checking and what to leave as it is.', leave: 'A starting plan for what to automate first.', who: 'Simon will work through the priorities with you.' },
   trustpager: { line: 'See leads, bookings and follow-ups working together.', facts: ['Live TrustPager demo', 'Free 30 minute video call', 'With Simon'], cta: 'Book my free demo', step: 'book',
@@ -1858,6 +1910,15 @@ addEventListener('orientationchange', () => setTimeout(turned, 0));
 // outside a turn, any change in the body's content (booking opening, the times landing) notes what is in view again
 const anchorRO = new ResizeObserver(() => { if (performance.now() < turnUntil) settleAnchor(); else noteAnchor(); });
 anchorRO.observe(pBody); views.forEach(v => anchorRO.observe(v));
+
+// ---------- Business Growth Plan: the Free Business Strategy Session with Simon ----------
+ACT.growth = {
+  onStep(step) { if (step === 'book') mountBooking(document.getElementById('gBook'), 'free-business-strategy-session', 'Business Strategy request from simonkertonegoro.com'); },
+  foot(step) {
+    if (step === 'film') return bookingOpen('growth') ? {} : { slot: promoEl(OFFER.growth), cta: OFFER.growth.cta, go: () => openBooking('growth') };
+    return {};
+  },
+};
 
 // ---------- AI Automation Plan: a free call with Simon ----------
 let planBooked = false;
