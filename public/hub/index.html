@@ -141,9 +141,9 @@
   .card.half .txt { bottom: 10px; }
   .card.half .chip { top: 10px; }
   .card.half .brand-bg .mark { width: 34%; top: -30%; right: 2%; }
-  /* a half card keeps its chip only when there is room for it above the name */
   .card.half { container-type: size; }
-  @container (max-height: 118px) { .card.half .chip { display: none; } }
+  /* the Free tag sits top left on a half card, where Free Website has it, at every height (Simon, 9 Dec) */
+  .col .card.half .chip { display: inline-flex; }
   .col h2 { margin: 0; display: flex; align-items: center; justify-content: space-between; font: 800 13px/1 Archivo, sans-serif; font-stretch: 110%; letter-spacing: .2em; text-transform: uppercase; color: #fff;
     padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.22); opacity: 0; }
   .col h2 small { font: 600 11px Inter; letter-spacing: .06em; text-transform: none; color: rgba(255,255,255,.62); }
@@ -313,6 +313,17 @@
     .card .name { font-size: clamp(14px, 3.4vh, 22px); white-space: nowrap; }
     .card .ben { font-size: 11px; margin-top: 3px; white-space: nowrap; }
     .card .txt .logo { height: 18px; } .card.fp .txt .logo { height: 25px; margin-bottom: -3px; }
+  }
+  /* laptops and smaller wide screens: every Free tag sits bottom right, clear of the name (Simon, 9 Dec) */
+  @media (min-aspect-ratio: 1/1) and (max-height: 860px) {
+    .col .card:is(.web, .half) .chip { top: auto; left: auto; right: 12px; bottom: 12px; }
+  }
+  /* very short windows: a half card is one line, the name and its Free tag side by side in the middle */
+  @media (min-aspect-ratio: 1/1) and (max-height: 680px) {
+    .card.half .ben { display: none; }
+    .card.half .txt { bottom: auto; top: 50%; transform: translateY(-50%); }
+    .card.half .name { font-size: min(17px, 1.4vw); }
+    .col .card.half .chip { bottom: auto; top: 50%; transform: translateY(-50%); }
   }
   /* landscape phones: the headline runs on one line so the cards keep room */
   @media (min-aspect-ratio: 1/1) and (max-height: 440px) {
@@ -870,6 +881,11 @@
     h1 { font-size: clamp(34px, 10.4vw, 72px); }
     .grid { grid-template-columns: 1fr; gap: 14px; }
     .col, .col:nth-child(n) { grid-template-rows: auto 52px 52px; gap: 8px; }
+    /* Website Designs, Business Growth Plan and AI Automation Plan share the space of two cards, one size each (Simon, 9 Dec) */
+    .pair { display: contents; }
+    .col:nth-child(n):has(.pair) { grid-template-rows: auto 32px 32px 32px; }
+    /* the three free cards keep their Free tag, on the right (Simon, 9 Dec) */
+    .col .card:is(.web, .half) .chip { display: inline-flex; left: auto; right: 10px; top: 50%; transform: translateY(-50%); font-size: 9.5px; padding: 4px 6px; }
     .card .chip { display: none; }
     .card .txt { left: 14px; right: 14px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
     .card .name { font-size: clamp(16px, 4.6vw, 21px); }
@@ -940,14 +956,14 @@
     <div class="grid" id="grid">
       <div class="col" role="group" aria-labelledby="h-tools">
         <h2 id="h-tools">Free Tools <small>Free, forever</small></h2>
-        <a class="card web cut" data-i="0" style="--n:0" href="#website" aria-label="Website Designs. Free website. Preview your new website. Watch the film">
+        <a class="card web cut" data-i="0" style="--n:0" href="#website" aria-label="Free Website. Free. Preview your new website. Watch the film">
           <div class="lift"><div class="body cut">
             <div class="shot s1"><img src="/hub/menu/designs/radiant.jpg" alt=""></div>
             <div class="shot s2"><img src="/hub/menu/designs/girder.jpg" alt=""></div>
             <div class="shot s3"><img src="/hub/menu/designs/atelier.jpg" alt=""></div>
             <div class="band"></div><div class="glare"></div>
-            <span class="chip">Free Website</span>
-            <div class="txt"><h3 class="name">Website Designs</h3><p class="ben">Preview your new website</p></div>
+            <span class="chip">Free</span>
+            <div class="txt"><h3 class="name">Free Website</h3><p class="ben">Preview your new website</p></div>
             <span class="ring"></span><span class="run"></span>
           </div></div>
         </a>
@@ -963,7 +979,7 @@
               <path d="M146 24 H170 V48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>
             </div>
             <div class="band"></div><div class="glare"></div>
-            <span class="chip">Free Strategy Session</span>
+            <span class="chip">Free</span>
             <div class="txt"><h3 class="name">Business Growth Plan</h3><p class="ben">Know what to tackle first</p></div>
             <span class="ring"></span><span class="run"></span>
           </div></div>
@@ -979,7 +995,7 @@
               <path d="M165 36 L148 63 H160 L154 80 L172 52 H160 Z" fill="#1a1206"/></svg>
             </div>
             <div class="band"></div><div class="glare"></div>
-            <span class="chip">Free Strategy</span>
+            <span class="chip">Free</span>
             <div class="txt"><h3 class="name">AI Automation Plan</h3><p class="ben">Know what to automate first</p></div>
             <span class="ring"></span><span class="run"></span>
           </div></div>
@@ -1219,7 +1235,7 @@ sfxBtn.onclick = () => { sound = !sound; try { localStorage.setItem('sk-sfx', so
 
 // ---------- the menu: one card is always picked, its details sit in the info bar ----------
 const ITEMS = [
-  { act: 'website', kind: 'Free tool · Website Designs', title: 'Your free website', desc: "Watch the film, pick a real design, and see what your website can do.", cta: 'Watch the film', color: '255,176,110' },
+  { act: 'website', kind: 'Free · Website', title: 'Your free website', desc: "Watch the film, pick a real design, and see what your website can do.", cta: 'Watch the film', color: '255,176,110' },
   { act: 'growth', kind: 'Free · Business Growth Plan', title: 'Get your free Growth Plan', desc: "A free 30 minute call with me. We find what's holding your business back and agree the first step.", cta: 'Get your free plan', color: '209,70,253' },
   { act: 'plan', kind: 'Free · AI Automation Plan', title: 'Get your free plan', desc: "A free 30 minute call with me. You leave with a plan for what to hand to AI first.", cta: 'Get your free plan', color: '255,195,90' },
   { act: 'trustpager', kind: 'Service · TrustPager', title: 'TrustPager', desc: "Your whole business in one place: customers, bookings, quotes, invoices and follow-ups.", cta: 'See TrustPager', color: '46,230,240' },
