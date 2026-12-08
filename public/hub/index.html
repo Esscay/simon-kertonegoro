@@ -135,6 +135,8 @@
   .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .col { display: grid; grid-template-rows: auto 1fr 1fr; min-height: 0; gap: 12px; }
   /* two half-height cards share one row: Business Growth Plan over AI Automation Plan (Simon, 9 Dec) */
+  /* Services sit first: left on wide screens, on top on phones (Simon, 9 Dec) */
+  .grid > .col:nth-child(2) { order: -1; }
   .pair { display: grid; grid-template-rows: 1fr 1fr; gap: inherit; min-height: 0; }
   .card.half .txt { bottom: 10px; }
   .card.half .chip { top: 10px; }
@@ -263,6 +265,7 @@
     .card .chip { left: 8px; top: 8px; font-size: 9.5px; padding: 5px 6px; }
     .card .txt .logo { height: 19px; } .fp .card .txt .logo, .card.fp .txt .logo { height: 29px; margin-bottom: -3px; }
     .card.half .chip, .card.half .ben { display: none; }
+    .card.web .ben { display: none; }
     .card.half .txt { bottom: auto; top: 50%; transform: translateY(-50%); }
     .info { height: 138px; margin-top: 12px; flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; padding: 0 12px 0 14px; }
     .info .desc { font-size: 14px; margin-top: 6px; }
@@ -1223,13 +1226,13 @@ const ITEMS = [
   { act: 'finalpiece', kind: 'Service · FinalPiece AI', title: 'FinalPiece AI', desc: "Custom software and AI, built around how you run your business.", cta: 'See FinalPiece AI', color: '168,123,255' },
 ];
 const ACTS = { website: 0, growth: 1, plan: 2, trustpager: 3, finalpiece: 4 };
-// arrow keys move between the cards as they sit: Website Designs over the two half cards on the left, TrustPager over FinalPiece AI on the right
+// arrow keys move between the cards as they sit: TrustPager over FinalPiece AI on the left, Website Designs over the two half cards on the right
 const NAV = [
-  { down: 1, right: 3 },
-  { up: 0, down: 2, right: 4 },
-  { up: 1, right: 4 },
-  { left: 0, down: 4 },
-  { up: 3, left: 1 },
+  { down: 1, left: 3 },
+  { up: 0, down: 2, left: 4 },
+  { up: 1, left: 4 },
+  { right: 0, down: 4 },
+  { up: 3, right: 1 },
 ];
 const grid = document.getElementById('grid'), cards = [...document.querySelectorAll('.card')], toast = document.getElementById('toast');
 const info = document.getElementById('info'), kindEl = document.getElementById('kind'), descEl = document.getElementById('desc'), cta = document.getElementById('cta'), ctaLabel = document.getElementById('ctaLabel');
@@ -1261,9 +1264,9 @@ function placeLink(measure) {
   const b = beacons[sel].getBoundingClientRect(), c = cards[sel].getBoundingClientRect(), tall = innerWidth / innerHeight < 1;
   const x1 = b.left, y1 = b.top;
   let x2, y2, d;
-  const r = 6, cy = c.top + c.height / 2, right = sel >= 3;
+  const r = 6, cy = c.top + c.height / 2, svc = sel >= 3, right = tall ? svc : !svc;
   if (!tall) {
-    const a = cards[0].getBoundingClientRect(), bb = cards[1].getBoundingClientRect();
+    const a = cards[3].getBoundingClientRect(), bb = cards[4].getBoundingClientRect();
     if (!right) {
       x2 = c.left; y2 = cy;
       d = `M${x1},${y1} C${x1 + (x2 - x1) * .55},${y1} ${x1 + (x2 - x1) * .45},${y2} ${x2},${y2}`;
